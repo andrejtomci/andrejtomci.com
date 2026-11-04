@@ -1,0 +1,12 @@
+name: Andrej Tomči
+role: Security Researcher
+location: City, Country
+headline: I find the bugs before {attackers} do.
+pitch: I review source code for security flaws, mostly in web backends, parsers and authentication code, and work with engineering teams until the fixes ship.
+email: hello@example.com
+linkedin: https://www.linkedin.com/in/example
+links:
+  - { label: GitHub, handle: example, url: https://github.com/example }
+  - { label: HackerOne, handle: example, url: https://hackerone.com/example }
+bounty_reports: "40+"
+contact_note: audits, talks, roles

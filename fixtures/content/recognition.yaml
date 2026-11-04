@@ -1,0 +1,16 @@
+- date: "2026-06"
+  title: Top 50 researchers of the year
+  org: Example Bug Bounty Platform
+  kind: Ranking
+- date: "2025-12"
+  title: Security Hall of Fame
+  org: Example Corp
+  kind: Hall of fame
+- date: "2025-07"
+  title: Most valuable researcher, Q2
+  org: Example Program
+  kind: Award
+- date: "2024-03"
+  title: Example Web Expert
+  org: Example Certification Body
+  kind: Certification

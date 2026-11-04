@@ -1,0 +1,43 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { getEntry } from 'astro:content';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource-variable/hanken-grotesk/index.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  path?: string;
+}
+const { title, path: pagePath } = Astro.props;
+
+const site = (await getEntry('site', 'site'))?.data;
+const fallbackDescription = site?.pitch ?? [site?.name, site?.role].filter(Boolean).join(', ');
+const description = Astro.props.description ?? fallbackDescription;
+const canonical = new URL(pagePath ?? Astro.url.pathname, Astro.site);
+// Resolved against the project root (npm scripts run from there), so it works in dev and build alike.
+const hasOgImage = fs.existsSync(path.join(process.cwd(), 'public/og.png'));
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:type" content="website" />
+    {hasOgImage && <meta property="og:image" content={new URL('/og.png', Astro.site).href} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

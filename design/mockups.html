@@ -1,0 +1,357 @@
+<title>andrejtomci.com Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Hybrid direction: identity + links pinned left, scrolling content right.
+   Serif for headlines, grotesk for reading, mono for technical data, highlighter as the one accent. */
+:root {
+  --bg: #fafaf8; --fg: #111315; --fg2: #3b3f45; --muted: #6a6f76; --line: #e2e3df; --panel: #f0f0ec; --mark: #ffe14d;
+  --sev-crit: #b42318; --sev-high: #b54708; --sev-med: #8a6a00; --sev-low: #4b6478;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Hanken Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101214; --fg: #ececea; --fg2: #c4c7cb; --muted: #959ba2; --line: #272a2e; --panel: #191c1f; --mark: #6b5a0c;
+    --sev-crit: #ff7f70; --sev-high: #f5a25e; --sev-med: #e2c25c; --sev-low: #9fb4c6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101214; --fg: #ececea; --fg2: #c4c7cb; --muted: #959ba2; --line: #272a2e; --panel: #191c1f; --mark: #6b5a0c;
+  --sev-crit: #ff7f70; --sev-high: #f5a25e; --sev-med: #e2c25c; --sev-low: #9fb4c6;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+[data-sev="critical"] { color: var(--sev-crit); }
+[data-sev="high"] { color: var(--sev-high); }
+[data-sev="medium"] { color: var(--sev-med); }
+[data-sev="low"] { color: var(--sev-low); }
+
+.notice { margin: 0; padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  text-align: center; font: 12.5px/1.4 var(--mono); color: var(--muted); border-bottom: 1px dashed var(--line); }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 48px 80px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+.domain { color: var(--muted); margin: 0; }
+.name { font-family: var(--serif); font-weight: 400; font-size: clamp(2.8rem, 6vw, 3.6rem); line-height: 1; letter-spacing: -.01em; margin: 14px 0 10px; }
+.role { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.primary { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 10px 16px; background: var(--fg); color: var(--bg); border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; }
+.links { list-style: none; padding: 0; margin: 26px 0 0; border-top: 1px solid var(--line); }
+.links li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.links li > span { color: var(--muted); }
+.links a { color: var(--fg); text-decoration: none; min-width: 0; overflow-wrap: anywhere; text-align: right; }
+.links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.toc { display: none; margin-top: 28px; }
+.toc button { display: block; font: inherit; background: none; border: 0; padding: 3px 0; color: var(--muted); cursor: pointer; text-align: left; }
+.toc button:hover { color: var(--fg); }
+
+.head { font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.02; letter-spacing: -.015em; margin: 0; max-width: 15ch; text-wrap: balance; }
+.mark { position: relative; padding: 0 .06em; background: linear-gradient(transparent 14%, var(--mark) 14%, var(--mark) 90%, transparent 90%); }
+.mark::after { content: ""; position: absolute; inset: 10% -.04em 6%; background: var(--fg); transform-origin: right center; animation: unredact .7s .6s cubic-bezier(.7, 0, .2, 1) forwards; }
+@keyframes unredact { to { transform: scaleX(0); } }
+.lede { font-size: 1.15rem; color: var(--fg2); max-width: 54ch; margin: 26px 0 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 30px 0 0; }
+.stats div { display: flex; gap: 8px; align-items: baseline; }
+.stats dt { font-weight: 700; font-size: 15px; }
+.stats dd { margin: 0; color: var(--muted); }
+
+.sec { margin-top: 84px; scroll-margin-top: 24px; }
+.sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--fg); padding-bottom: 10px; }
+.sec-h h2 { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; margin: 0; }
+.sec-h span { color: var(--muted); }
+h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; margin: 0; }
+h3 a { color: var(--fg); text-decoration: none; }
+h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.row > .mono:first-child { color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.row p { margin: 4px 0 0; color: var(--fg2); max-width: 62ch; }
+.row .dim { color: var(--muted); font-size: 14.5px; }
+.row .kind { display: block; color: var(--fg); text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
+.ext { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 14px; }
+.ext a { color: var(--fg); text-underline-offset: 3px; }
+
+/* vulnerabilities: summary, controls, paged list */
+.vsum { display: grid; gap: 10px; margin-top: 18px; }
+.vbar { display: flex; height: 8px; gap: 2px; border-radius: 99px; overflow: hidden; }
+.vbar i { background: currentColor; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 12px/1 var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; background: transparent; color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.chip:hover { border-color: var(--muted); }
+.chip i { width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
+.chip span { color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.chip[aria-pressed="true"] span { color: inherit; opacity: .7; }
+.chip[data-sev] b { font-weight: 400; color: var(--fg); }
+.chip[data-sev][aria-pressed="true"] b { color: var(--bg); }
+.field { font: 12.5px/1 var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.field:hover { border-color: var(--muted); }
+.search { flex: 1 1 200px; min-width: 0; }
+.vuln { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr) auto; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.vuln > .mono:first-child { font-variant-numeric: tabular-nums; }
+.vuln p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; }
+.vuln .ext { margin-top: 4px; }
+.pill { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; padding: 5px 8px; border: 1px solid currentColor; border-radius: 4px; white-space: nowrap; }
+.empty { padding: 28px 0; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; }
+.pager > span { color: var(--muted); }
+.pages { display: flex; flex-wrap: wrap; gap: 4px; }
+.pages button { font: 12.5px/1 var(--mono); min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg); cursor: pointer; font-variant-numeric: tabular-nums; }
+.pages button:hover:not(:disabled) { border-color: var(--muted); }
+.pages button[aria-current="page"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.pages button:disabled { opacity: .35; cursor: default; }
+.pages .gap { min-width: 20px; text-align: center; color: var(--muted); align-self: center; }
+
+.contact { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin: 24px 0 16px; overflow-wrap: anywhere; }
+.contact a { color: var(--fg); text-decoration-color: var(--mark); text-decoration-thickness: .12em; text-underline-offset: .12em; }
+.copy, .reset { font: 500 12px/1 var(--mono); color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 4px; padding: 6px 10px; cursor: pointer; opacity: .75; }
+.copy:hover, .reset:hover { opacity: 1; }
+
+@media (min-width: 900px) {
+  .wrap { grid-template-columns: 270px minmax(0, 1fr); gap: 80px; }
+  .side { position: sticky; top: 32px; align-self: start; }
+  .toc { display: block; }
+  .intro { padding-top: 26px; }
+}
+@media (max-width: 620px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .vuln { grid-template-columns: minmax(0, 1fr) auto; }
+  .vuln > div { grid-column: 1 / -1; grid-row: 2; }
+  .controls .field:not(.search) { flex: 1 1 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark::after { display: none; }
+}
+</style>
+
+<p class="notice">Mockup · names, CVEs, talks and numbers are placeholders</p>
+<div class="wrap" id="site"></div>
+
+<script>
+// Placeholder content. The real site reads the same shape from YAML/Markdown files.
+const D = {
+  name: "Andrej Tomči",
+  role: "Security Researcher", location: "City, Country",
+  pitch: "I review source code for security flaws, mostly in web backends, parsers and authentication code, and work with engineering teams until the fixes ship.",
+  email: "hello@andrejtomci.com",
+  links: [
+    { k: "GitHub", v: "andrejtomci", href: "https://github.com/andrejtomci" },
+    { k: "LinkedIn", v: "in/andrejtomci", href: "#", mock: true },
+    { k: "HackerOne", v: "andrejtomci", href: "#", mock: true },
+  ],
+  // Sparse on purpose: one writeup, one tool. Section title adapts to what exists.
+  work: [
+    { type: "Writeup", date: "2026-08", title: "Smuggling requests through a Rust HTTP parser", text: "How two Content-Length headers got past a strict parser, and why the fix took three releases.", meta: "12 min read" },
+    { type: "Tool", date: "2025-02", title: "taint-rules", text: "Semgrep taint rules for injection and SSRF sinks across Python, Go and Node.js frameworks.", meta: "GitHub · Semgrep, YAML" },
+  ],
+  talks: [
+    { date: "2026-05", event: "Example Conference", city: "City", title: "Parsers are the new perimeter", kind: "Talk", links: ["Slides", "Video"] },
+    { date: "2025-10", event: "Example Security Meetup", city: "City", title: "Reading code like an attacker", kind: "Workshop", links: ["Slides"] },
+    { date: "2024-09", event: "Example Security Days", city: "City", title: "What JWT libraries still get wrong", kind: "Talk", links: ["Slides", "Video"] },
+  ],
+  recognition: [
+    { date: "2026-06", title: "Top 50 researchers of the year", org: "Example Bug Bounty Platform", kind: "Ranking" },
+    { date: "2025-12", title: "Security Hall of Fame", org: "Example Corp", kind: "Hall of fame" },
+    { date: "2025-07", title: "Most valuable researcher, Q2", org: "Example Program", kind: "Award" },
+    { date: "2024-03", title: "Example Web Expert", org: "Example Certification Body", kind: "Certification" },
+  ],
+  bounty: "40+",
+};
+
+// 46 generated placeholder CVEs, newest first.
+const PRODUCTS = [["example-xml", "C"], ["example-http", "Rust"], ["example-auth", "Node.js"], ["Example CMS", "PHP"], ["Example Router firmware", ""], ["example-yaml", "Go"],
+  ["Example Wiki", "Java"], ["example-imagekit", "C++"], ["Example Mail Server", ""], ["example-orm", "Python"], ["Example VPN client", ""], ["example-markdown", "JavaScript"]];
+const ISSUES = [["Heap buffer overflow in entity expansion", "Critical", "9.8"], ["Command injection in the diagnostics endpoint", "Critical", "9.1"],
+  ["HTTP request smuggling via duplicate Content-Length", "High", "8.1"], ["JWT algorithm confusion allows token forgery", "High", "7.5"],
+  ["Stored XSS through SVG upload", "Medium", "6.1"], ["Path traversal in archive extraction", "High", "7.7"], ["SQL injection in the search filter", "Critical", "9.0"],
+  ["SSRF through the webhook URL validator", "High", "8.6"], ["Denial of service via deeply nested input", "Medium", "5.3"], ["Authentication bypass in password reset", "Critical", "9.4"],
+  ["Open redirect after login", "Low", "3.4"], ["Information disclosure in error pages", "Low", "3.7"], ["Server-side template injection in email previews", "Critical", "9.6"],
+  ["Insecure deserialization of session cookies", "High", "8.8"], ["Race condition in coupon redemption", "Medium", "5.9"], ["Out-of-bounds read in image decoder", "High", "7.1"]];
+const VULNS = Array.from({ length: 46 }, (_, i) => {
+  const t = 2026 * 12 + 8 - Math.round(i * 1.4);
+  const year = Math.floor(t / 12), month = (t % 12) + 1;
+  const [product, lang] = PRODUCTS[(i * 7) % PRODUCTS.length];
+  const [title, sev, cvss] = ISSUES[(i * 5) % ISSUES.length];
+  return { id: `CVE-${year}-XXX${String(i + 1).padStart(2, "0")}`, date: `${year}-${String(month).padStart(2, "0")}`, year: String(year),
+    product, lang, title, sev, cvss, writeup: i === 1 || i === 9, poc: i % 4 === 0 };
+});
+
+const SEVS = ["Critical", "High", "Medium", "Low"];
+const PER_PAGE = 10;
+const m = (label, cls = "") => `<a href="#" data-mock class="${cls}">${label}</a>`;
+const ext = (l, cls = "") => l.mock ? m(l.v, cls) : `<a class="${cls}" href="${l.href}" target="_blank" rel="noopener">${l.v}</a>`;
+const count = (list, f) => list.filter(f).length;
+const years = [...new Set(VULNS.map(v => v.year))];
+
+// "Writing & tools" names itself after what it holds, and disappears when empty.
+const types = [...new Set(D.work.map(w => w.type))];
+const workTitle = types.length > 1 ? "Writing & tools" : types[0] === "Tool" ? "Tools" : "Writing";
+const SECTIONS = [["vulnerabilities", "Vulnerabilities"], ["talks", "Talks"], ...(D.work.length ? [["work", workTitle]] : []), ["recognition", "Recognition"], ["contact", "Contact"]];
+
+document.getElementById("site").innerHTML = `
+  <aside class="side">
+    <p class="mono domain">andrejtomci.com</p>
+    <h1 class="name">${D.name}</h1>
+    <p class="role">${D.role}<br>${D.location}</p>
+    ${m("Experience on LinkedIn ↗", "primary")}
+    <ul class="links">
+      <li><span>Email</span><a href="mailto:${D.email}" class="mono">${D.email}</a></li>
+      ${D.links.map(l => `<li><span>${l.k}</span>${ext(l, "mono")}</li>`).join("")}
+    </ul>
+    <nav class="toc mono" aria-label="Sections">
+      ${SECTIONS.map(([id, label]) => `<button data-jump="${id}">${label}</button>`).join("")}
+    </nav>
+  </aside>
+
+  <main>
+    <div class="intro">
+      <p class="head">I find the bugs before <span class="mark">attackers</span> do.</p>
+      <p class="lede">${D.pitch}</p>
+      <dl class="stats mono">
+        <div><dt>${VULNS.length}</dt><dd>CVEs assigned</dd></div>
+        <div><dt>${count(VULNS, v => v.sev === "Critical")}</dt><dd>rated critical</dd></div>
+        <div><dt>${D.bounty}</dt><dd>bounty reports accepted</dd></div>
+        <div><dt>${D.talks.length}</dt><dd>talks</dd></div>
+      </dl>
+    </div>
+
+    <section class="sec" id="vulnerabilities">
+      <div class="sec-h"><h2>Vulnerabilities</h2><span class="mono">${VULNS.length} CVEs · ${years.at(-1)}–${years[0]}</span></div>
+      <div class="vsum">
+        <div class="vbar" role="img" aria-label="${SEVS.map(s => `${count(VULNS, v => v.sev === s)} ${s}`).join(", ")}">${SEVS.map(s => `<i data-sev="${s.toLowerCase()}" style="flex:${count(VULNS, v => v.sev === s)}"></i>`).join("")}</div>
+      </div>
+      <div class="controls">
+        <div class="chips" role="group" aria-label="Filter by severity">
+          <button class="chip" data-sevf="all" aria-pressed="true">All <span>${VULNS.length}</span></button>
+          ${SEVS.map(s => `<button class="chip" data-sevf="${s}" data-sev="${s.toLowerCase()}" aria-pressed="false"><i></i><b>${s}</b> <span>${count(VULNS, v => v.sev === s)}</span></button>`).join("")}
+        </div>
+        <select class="field" id="year" aria-label="Year">
+          <option value="all">All years</option>${years.map(y => `<option value="${y}">${y} (${count(VULNS, v => v.year === y)})</option>`).join("")}
+        </select>
+        <select class="field" id="sort" aria-label="Sort">
+          <option value="new">Newest first</option><option value="cvss">Highest CVSS</option>
+        </select>
+        <input class="field search" id="q" type="search" placeholder="Search product, bug class, ID" aria-label="Search CVEs">
+      </div>
+      <div id="vlist">${VULNS.map((v, i) => `
+        <div class="vuln" data-i="${i}"><span class="mono">${v.id}</span>
+          <div><h3>${v.title}</h3><p>${v.product}${v.lang ? " · " + v.lang : ""} · CVSS ${v.cvss} · ${v.date}</p>
+            <div class="ext">${m("Advisory ↗")}${v.writeup ? m("Writeup") : ""}${v.poc ? m("PoC ↗") : ""}</div></div>
+          <span class="pill" data-sev="${v.sev.toLowerCase()}">${v.sev}</span></div>`).join("")}
+      </div>
+      <div class="empty" id="empty" hidden>No CVEs match these filters.<button class="reset" id="reset">Clear filters</button></div>
+      <div class="pager" id="pager"><span class="mono" id="showing" aria-live="polite"></span><div class="pages" id="pages"></div></div>
+    </section>
+
+    <section class="sec" id="talks">
+      <div class="sec-h"><h2>Talks</h2><span class="mono">${D.talks.length} talks</span></div>${D.talks.map(t => `
+      <div class="row"><span class="mono">${t.date}</span>
+        <div><h3>${t.title}</h3><p>${t.kind} · ${t.event}, ${t.city}</p><div class="ext">${t.links.map(x => m(x + " ↗")).join("")}</div></div></div>`).join("")}
+    </section>
+
+    ${D.work.length ? `
+    <section class="sec" id="work">
+      <div class="sec-h"><h2>${workTitle}</h2><span class="mono">${types.map(t => `${count(D.work, w => w.type === t)} ${t.toLowerCase()}${count(D.work, w => w.type === t) > 1 ? "s" : ""}`).join(" · ")}</span></div>${D.work.map(w => `
+      <div class="row"><span class="mono"><span class="kind">${w.type}</span>${w.date}</span>
+        <div><h3>${m(w.title)}</h3><p>${w.text}</p><p class="dim">${w.meta}</p></div></div>`).join("")}
+    </section>` : ""}
+
+    <section class="sec" id="recognition">
+      <div class="sec-h"><h2>Recognition</h2><span class="mono">${D.recognition.length} entries</span></div>${D.recognition.map(r => `
+      <div class="row"><span class="mono">${r.date}</span>
+        <div><h3>${r.title}</h3><p class="dim">${r.org} · ${r.kind}</p></div></div>`).join("")}
+    </section>
+
+    <section class="sec" id="contact">
+      <div class="sec-h"><h2>Contact</h2><span class="mono">audits, talks, roles</span></div>
+      <p class="contact"><a href="mailto:${D.email}">${D.email}</a></p>
+      <button class="copy" data-copy="email">Copy address</button>
+    </section>
+  </main>`;
+
+// CVE list: every row is in the HTML; filters, sort and paging only hide and reorder.
+const S = { sev: "all", year: "all", q: "", sort: "new", page: 1 };
+const $ = id => document.getElementById(id);
+const rows = [...document.querySelectorAll(".vuln")].map(el => ({ el, v: VULNS[+el.dataset.i] }));
+
+function render(scroll) {
+  const q = S.q.trim().toLowerCase();
+  const hit = rows.filter(({ v }) =>
+    (S.sev === "all" || v.sev === S.sev) &&
+    (S.year === "all" || v.year === S.year) &&
+    (!q || `${v.id} ${v.product} ${v.lang} ${v.title}`.toLowerCase().includes(q)));
+  if (S.sort === "cvss") hit.sort((a, b) => b.v.cvss - a.v.cvss || b.v.date.localeCompare(a.v.date));
+  else hit.sort((a, b) => b.v.date.localeCompare(a.v.date));
+
+  const pages = Math.max(1, Math.ceil(hit.length / PER_PAGE));
+  S.page = Math.min(S.page, pages);
+  const from = (S.page - 1) * PER_PAGE;
+  const shown = new Set(hit.slice(from, from + PER_PAGE));
+  rows.forEach(r => (r.el.hidden = !shown.has(r)));
+  hit.forEach(r => $("vlist").appendChild(r.el));
+
+  $("empty").hidden = hit.length > 0;
+  $("pager").hidden = hit.length === 0;
+  $("showing").textContent = `Showing ${from + 1}–${Math.min(from + PER_PAGE, hit.length)} of ${hit.length}`;
+
+  const nums = [];
+  for (let p = 1; p <= pages; p++) {
+    if (p === 1 || p === pages || Math.abs(p - S.page) <= 1) nums.push(p);
+    else if (nums.at(-1) !== "…") nums.push("…");
+  }
+  $("pages").innerHTML = pages === 1 ? "" :
+    `<button data-page="${S.page - 1}" aria-label="Previous page" ${S.page === 1 ? "disabled" : ""}>←</button>` +
+    nums.map(p => p === "…" ? `<span class="gap">…</span>` : `<button data-page="${p}" ${p === S.page ? 'aria-current="page"' : ""}>${p}</button>`).join("") +
+    `<button data-page="${S.page + 1}" aria-label="Next page" ${S.page === pages ? "disabled" : ""}>→</button>`;
+
+  if (scroll) {
+    const sec = $("vulnerabilities");
+    if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+}
+
+$("year").addEventListener("change", e => { S.year = e.target.value; S.page = 1; render(); });
+$("sort").addEventListener("change", e => { S.sort = e.target.value; S.page = 1; render(); });
+$("q").addEventListener("input", e => { S.q = e.target.value; S.page = 1; render(); });
+$("reset").addEventListener("click", () => {
+  Object.assign(S, { sev: "all", year: "all", q: "", page: 1 });
+  $("year").value = "all"; $("q").value = "";
+  document.querySelectorAll("[data-sevf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sevf === "all"));
+  render();
+});
+
+document.getElementById("site").addEventListener("click", e => {
+  const j = e.target.closest("[data-jump]");
+  if (j) { $(j.dataset.jump)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return; }
+  if (e.target.closest("[data-mock]")) { e.preventDefault(); return; }
+  const sv = e.target.closest("[data-sevf]");
+  if (sv) {
+    S.sev = sv.dataset.sevf; S.page = 1;
+    document.querySelectorAll("[data-sevf]").forEach(b => b.setAttribute("aria-pressed", b === sv));
+    render(); return;
+  }
+  const pg = e.target.closest("[data-page]");
+  if (pg && !pg.disabled) { S.page = +pg.dataset.page; render(true); return; }
+  const c = e.target.closest("[data-copy]");
+  if (!c) return;
+  const text = D.email;
+  const label = c.textContent;
+  const done = msg => { c.textContent = msg; setTimeout(() => (c.textContent = label), 1600); };
+  const fallback = () => {
+    const src = c.previousElementSibling;
+    if (src) { const r = document.createRange(); r.selectNodeContents(src); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    done("Press Ctrl+C");
+  };
+  try { navigator.clipboard.writeText(text).then(() => done("Copied"), fallback); } catch (err) { fallback(); }
+});
+
+render();
+</script>

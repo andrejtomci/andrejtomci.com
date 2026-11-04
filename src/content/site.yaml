@@ -1,0 +1,13 @@
+name: Andrej Tomči
+role: Security Researcher
+headline: I find the bugs before {attackers} do.
+# DRAFT pitch: rewrite in your own words.
+pitch: >-
+  I hunt vulnerabilities in open-source software and the services built on it,
+  from identity and DevOps platforms to editors and medical imaging, partly with
+  an AI bug-hunting harness I built myself. Available for audits, bounty work
+  and talks.
+linkedin: https://www.linkedin.com/in/andrejtomci/
+links:
+  - { label: GitHub, handle: andrejtomci, url: https://github.com/andrejtomci }
+  - { label: X, handle: "@AndrejTomci", url: https://x.com/AndrejTomci }

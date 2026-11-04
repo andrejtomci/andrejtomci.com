@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { splitHeadline } from '../lib/sections';
+
+interface Props {
+  site: CollectionEntry<'site'>['data'];
+  stats: { value: string; label: string }[];
+}
+const { site, stats } = Astro.props;
+const headline = site.headline ? splitHeadline(site.headline) : undefined;
+const shown = stats.filter((s) => s.value !== '' && s.value !== '0');
+---
+<div class="intro">
+  {headline && (
+    <p class="head">{headline.before}{headline.mark && <span class="mark">{headline.mark}</span>}{headline.after}</p>
+  )}
+  {site.pitch && <p class="lede">{site.pitch}</p>}
+  {shown.length > 0 && (
+    <dl class="stats mono">
+      {shown.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
+    </dl>
+  )}
+</div>

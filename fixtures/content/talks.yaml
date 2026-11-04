@@ -1,0 +1,20 @@
+- date: "2026-05"
+  title: Parsers are the new perimeter
+  event: Example Conference
+  city: City
+  kind: Talk
+  slides: https://example.com/slides/parsers
+  video: https://example.com/video/parsers
+- date: "2025-10"
+  title: Reading code like an attacker
+  event: Example Security Meetup
+  city: City
+  kind: Workshop
+  slides: https://example.com/slides/reading-code
+- date: "2024-09"
+  title: What JWT libraries still get wrong
+  event: Example Security Days
+  city: City
+  kind: Talk
+  slides: https://example.com/slides/jwt
+  video: https://example.com/video/jwt

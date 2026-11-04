@@ -1,0 +1,5 @@
+- name: taint-rules
+  date: "2025-02"
+  description: Semgrep taint rules for injection and SSRF sinks across Python, Go and Node.js frameworks.
+  url: https://github.com/example/taint-rules
+  tags: [Semgrep, YAML]

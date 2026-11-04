@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { readingMinutes } from '../../lib/sections';
+import { publicId } from '../../lib/cves';
+
+export async function getStaticPaths() {
+  const writeups = await getCollection('writeups');
+  return writeups.filter((w) => !w.data.url).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const allCves = await getCollection('cves');
+const cves = entry.data.cves.map((id) => allCves.find((c) => c.data.id === id)?.data).filter((c) => c !== undefined);
+const date = entry.data.date.toISOString().slice(0, 10);
+---
+<Base title={entry.data.title} description={entry.data.summary} path={`/writeups/${entry.id}/`}>
+  <main>
+  <article class="article">
+    <a class="back" href="/">← andrejtomci.com</a>
+    <h1>{entry.data.title}</h1>
+    <p class="byline mono">{date} · {readingMinutes(entry.body ?? '')} min read</p>
+    <Content />
+    {cves.length > 0 && (
+      <div class="cves">
+        <span class="mono">Advisories</span>
+        <ul>
+          {cves.map((c) => <li><a class="mono" href={c.advisory}>{publicId(c.id) ?? c.title} ↗</a></li>)}
+        </ul>
+      </div>
+    )}
+  </article>
+  </main>
+</Base>

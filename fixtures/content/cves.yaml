@@ -1,0 +1,323 @@
+- id: CVE-0000-1001
+  date: "2026-09"
+  product: "example-xml"
+  language: "C"
+  title: "Heap buffer overflow in entity expansion"
+  cvss: 9.8
+  advisory: https://example.com/advisory/1001
+  poc: https://example.com/poc/1001
+- id: CVE-0000-1002
+  date: "2026-08"
+  product: "example-imagekit"
+  language: "C++"
+  title: "Path traversal in archive extraction"
+  cvss: 7.7
+  advisory: https://example.com/advisory/1002
+- id: CVE-0000-1003
+  date: "2026-06"
+  product: "example-auth"
+  language: "Node.js"
+  title: "Open redirect after login"
+  cvss: 3.4
+  advisory: https://example.com/advisory/1003
+- id: CVE-0000-1004
+  date: "2026-05"
+  product: "example-orm"
+  language: "Python"
+  title: "Out-of-bounds read in image decoder"
+  cvss: 7.1
+  advisory: https://example.com/advisory/1004
+- id: CVE-0000-1005
+  date: "2026-03"
+  product: "Example Router firmware"
+  title: "Stored XSS through SVG upload"
+  cvss: 6.1
+  advisory: https://example.com/advisory/1005
+  poc: https://example.com/poc/1005
+- id: CVE-0000-1006
+  date: "2026-02"
+  product: "example-markdown"
+  language: "JavaScript"
+  title: "Authentication bypass in password reset"
+  cvss: 9.4
+  advisory: https://example.com/advisory/1006
+- id: CVE-0000-1007
+  date: "2026-01"
+  product: "Example Wiki"
+  language: "Java"
+  title: "Race condition in coupon redemption"
+  cvss: 5.9
+  advisory: https://example.com/advisory/1007
+- id: CVE-0000-1008
+  date: "2025-11"
+  product: "example-http"
+  language: "Rust"
+  title: "JWT algorithm confusion allows token forgery"
+  cvss: 7.5
+  advisory: https://example.com/advisory/1008
+- id: CVE-0000-1009
+  date: "2025-10"
+  product: "Example Mail Server"
+  title: "Denial of service via deeply nested input"
+  cvss: 5.3
+  advisory: https://example.com/advisory/1009
+  poc: https://example.com/poc/1009
+- id: CVE-0000-1010
+  date: "2025-08"
+  product: "Example CMS"
+  language: "PHP"
+  title: "Insecure deserialization of session cookies"
+  cvss: 8.8
+  advisory: https://example.com/advisory/1010
+- id: CVE-0000-1011
+  date: "2025-07"
+  product: "Example VPN client"
+  title: "HTTP request smuggling via duplicate Content-Length"
+  cvss: 8.1
+  advisory: https://example.com/advisory/1011
+- id: CVE-0000-1012
+  date: "2025-06"
+  product: "example-yaml"
+  language: "Go"
+  title: "SSRF through the webhook URL validator"
+  cvss: 8.6
+  advisory: https://example.com/advisory/1012
+- id: CVE-0000-1013
+  date: "2025-04"
+  product: "example-xml"
+  language: "C"
+  title: "Server-side template injection in email previews"
+  cvss: 9.6
+  advisory: https://example.com/advisory/1013
+  poc: https://example.com/poc/1013
+- id: CVE-0000-1014
+  date: "2025-03"
+  product: "example-imagekit"
+  language: "C++"
+  title: "Command injection in the diagnostics endpoint"
+  cvss: 9.1
+  advisory: https://example.com/advisory/1014
+- id: CVE-0000-1015
+  date: "2025-01"
+  product: "example-auth"
+  language: "Node.js"
+  title: "SQL injection in the search filter"
+  cvss: 9.0
+  advisory: https://example.com/advisory/1015
+- id: CVE-0000-1016
+  date: "2024-12"
+  product: "example-orm"
+  language: "Python"
+  title: "Information disclosure in error pages"
+  cvss: 3.7
+  advisory: https://example.com/advisory/1016
+- id: CVE-0000-1017
+  date: "2024-11"
+  product: "Example Router firmware"
+  title: "Heap buffer overflow in entity expansion"
+  cvss: 9.8
+  advisory: https://example.com/advisory/1017
+  poc: https://example.com/poc/1017
+- id: CVE-0000-1018
+  date: "2024-09"
+  product: "example-markdown"
+  language: "JavaScript"
+  title: "Path traversal in archive extraction"
+  cvss: 7.7
+  advisory: https://example.com/advisory/1018
+- id: CVE-0000-1019
+  date: "2024-08"
+  product: "Example Wiki"
+  language: "Java"
+  title: "Open redirect after login"
+  cvss: 3.4
+  advisory: https://example.com/advisory/1019
+- id: CVE-0000-1020
+  date: "2024-06"
+  product: "example-http"
+  language: "Rust"
+  title: "Out-of-bounds read in image decoder"
+  cvss: 7.1
+  advisory: https://example.com/advisory/1020
+- id: CVE-0000-1021
+  date: "2024-05"
+  product: "Example Mail Server"
+  title: "Stored XSS through SVG upload"
+  cvss: 6.1
+  advisory: https://example.com/advisory/1021
+  poc: https://example.com/poc/1021
+- id: CVE-0000-1022
+  date: "2024-04"
+  product: "Example CMS"
+  language: "PHP"
+  title: "Authentication bypass in password reset"
+  cvss: 9.4
+  advisory: https://example.com/advisory/1022
+- id: CVE-0000-1023
+  date: "2024-02"
+  product: "Example VPN client"
+  title: "Race condition in coupon redemption"
+  cvss: 5.9
+  advisory: https://example.com/advisory/1023
+- id: CVE-0000-1024
+  date: "2024-01"
+  product: "example-yaml"
+  language: "Go"
+  title: "JWT algorithm confusion allows token forgery"
+  cvss: 7.5
+  advisory: https://example.com/advisory/1024
+- id: CVE-0000-1025
+  date: "2023-11"
+  product: "example-xml"
+  language: "C"
+  title: "Denial of service via deeply nested input"
+  cvss: 5.3
+  advisory: https://example.com/advisory/1025
+  poc: https://example.com/poc/1025
+- id: CVE-0000-1026
+  date: "2023-10"
+  product: "example-imagekit"
+  language: "C++"
+  title: "Insecure deserialization of session cookies"
+  cvss: 8.8
+  advisory: https://example.com/advisory/1026
+- id: CVE-0000-1027
+  date: "2023-09"
+  product: "example-auth"
+  language: "Node.js"
+  title: "HTTP request smuggling via duplicate Content-Length"
+  cvss: 8.1
+  advisory: https://example.com/advisory/1027
+- id: CVE-0000-1028
+  date: "2023-07"
+  product: "example-orm"
+  language: "Python"
+  title: "SSRF through the webhook URL validator"
+  cvss: 8.6
+  advisory: https://example.com/advisory/1028
+- id: CVE-0000-1029
+  date: "2023-06"
+  product: "Example Router firmware"
+  title: "Server-side template injection in email previews"
+  cvss: 9.6
+  advisory: https://example.com/advisory/1029
+  poc: https://example.com/poc/1029
+- id: CVE-0000-1030
+  date: "2023-04"
+  product: "example-markdown"
+  language: "JavaScript"
+  title: "Command injection in the diagnostics endpoint"
+  cvss: 9.1
+  advisory: https://example.com/advisory/1030
+- id: CVE-0000-1031
+  date: "2023-03"
+  product: "Example Wiki"
+  language: "Java"
+  title: "SQL injection in the search filter"
+  cvss: 9.0
+  advisory: https://example.com/advisory/1031
+- id: CVE-0000-1032
+  date: "2023-02"
+  product: "example-http"
+  language: "Rust"
+  title: "Information disclosure in error pages"
+  cvss: 3.7
+  advisory: https://example.com/advisory/1032
+- id: CVE-0000-1033
+  date: "2022-12"
+  product: "Example Mail Server"
+  title: "Heap buffer overflow in entity expansion"
+  cvss: 9.8
+  advisory: https://example.com/advisory/1033
+  poc: https://example.com/poc/1033
+- id: CVE-0000-1034
+  date: "2022-11"
+  product: "Example CMS"
+  language: "PHP"
+  title: "Path traversal in archive extraction"
+  cvss: 7.7
+  advisory: https://example.com/advisory/1034
+- id: CVE-0000-1035
+  date: "2022-09"
+  product: "Example VPN client"
+  title: "Open redirect after login"
+  cvss: 3.4
+  advisory: https://example.com/advisory/1035
+- id: CVE-0000-1036
+  date: "2022-08"
+  product: "example-yaml"
+  language: "Go"
+  title: "Out-of-bounds read in image decoder"
+  cvss: 7.1
+  advisory: https://example.com/advisory/1036
+- id: CVE-0000-1037
+  date: "2022-07"
+  product: "example-xml"
+  language: "C"
+  title: "Stored XSS through SVG upload"
+  cvss: 6.1
+  advisory: https://example.com/advisory/1037
+  poc: https://example.com/poc/1037
+- id: CVE-0000-1038
+  date: "2022-05"
+  product: "example-imagekit"
+  language: "C++"
+  title: "Authentication bypass in password reset"
+  cvss: 9.4
+  advisory: https://example.com/advisory/1038
+- id: CVE-0000-1039
+  date: "2022-04"
+  product: "example-auth"
+  language: "Node.js"
+  title: "Race condition in coupon redemption"
+  cvss: 5.9
+  advisory: https://example.com/advisory/1039
+- id: CVE-0000-1040
+  date: "2022-02"
+  product: "example-orm"
+  language: "Python"
+  title: "JWT algorithm confusion allows token forgery"
+  cvss: 7.5
+  advisory: https://example.com/advisory/1040
+- id: CVE-0000-1041
+  date: "2022-01"
+  product: "Example Router firmware"
+  title: "Denial of service via deeply nested input"
+  cvss: 5.3
+  advisory: https://example.com/advisory/1041
+  poc: https://example.com/poc/1041
+- id: CVE-0000-1042
+  date: "2021-12"
+  product: "example-markdown"
+  language: "JavaScript"
+  title: "Insecure deserialization of session cookies"
+  cvss: 8.8
+  advisory: https://example.com/advisory/1042
+- id: CVE-0000-1043
+  date: "2021-10"
+  product: "Example Wiki"
+  language: "Java"
+  title: "HTTP request smuggling via duplicate Content-Length"
+  cvss: 8.1
+  advisory: https://example.com/advisory/1043
+- id: CVE-0000-1044
+  date: "2021-09"
+  product: "example-http"
+  language: "Rust"
+  title: "SSRF through the webhook URL validator"
+  cvss: 8.6
+  advisory: https://example.com/advisory/1044
+- id: CVE-0000-1045
+  date: "2021-07"
+  product: "Example Mail Server"
+  title: "Server-side template injection in email previews"
+  cvss: 9.6
+  advisory: https://example.com/advisory/1045
+  poc: https://example.com/poc/1045
+- id: CVE-0000-1046
+  date: "2021-06"
+  product: "Example CMS"
+  language: "PHP"
+  title: "Command injection in the diagnostics endpoint"
+  cvss: 9.1
+  advisory: https://example.com/advisory/1046

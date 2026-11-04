@@ -1,0 +1,189 @@
+# DRAFT (2026-10-22): found by searching CVE records and advisories for
+# "Andrej Tomci", "Andrej Tomči" and the GitHub handle "andrejtomci".
+# Dates are the CVE publication month. Review titles before publishing.
+
+- id: CVE-2026-87020
+  date: 2026-09
+  product: Orthanc DICOM Server
+  language: C++
+  title: Integer overflow in PNG decoding leads to heap out-of-bounds write
+  cvss: 8.1
+  advisory: https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-253-02
+
+- id: CVE-2026-71403
+  date: 2026-09
+  product: Rancher
+  language: Go
+  title: Account takeover via principal rebind in user updates
+  cvss: 6.1
+  advisory: https://github.com/rancher/rancher/security/advisories/GHSA-wfvm-w99r-cjgc
+
+- id: CVE-2026-22555
+  date: 2026-07
+  product: Gitea
+  language: Go
+  title: API fork skips org permission check, exposing organization secrets
+  cvss: 8.1
+  advisory: https://github.com/go-gitea/gitea/security/advisories/GHSA-fhx7-m96w-mv29
+
+- id: CVE-2026-44224   # credited in the v2.5.313 release notes; the advisory itself lists no credits for you
+  date: 2026-05
+  product: Wiki.js
+  language: Node.js
+  title: Privilege escalation via missing group validation in users.update
+  cvss: 8.6   # CVSS v4.0, the only score given
+  advisory: https://github.com/requarks/wiki/security/advisories/GHSA-cq3g-mwrg-v2rv
+
+- id: CVE-2026-52794
+  date: 2026-06
+  product: Sentry
+  language: Python
+  title: ReDoS in event ingestion
+  cvss: 7.5
+  advisory: https://github.com/getsentry/sentry/security/advisories/GHSA-jjqr-wqg2-p856
+
+- id: CVE-2026-50734
+  date: 2026-06
+  product: Apache ActiveMQ
+  language: Java
+  title: Pre-auth memory-allocation DoS in OpenWire wire format negotiation
+  cvss: 7.5   # CISA ADP score; Apache rated it "important" without a CVSS score
+  advisory: https://lists.apache.org/thread/nxso951fnvf72qf9m475mpz4yf931xk0
+
+- id: CVE-2026-52859
+  date: 2026-06
+  product: Vim
+  language: C
+  title: Out-of-bounds read in terminal screen snapshot
+  cvss: 6.9   # CVSS v4.0, the only score the record gives
+  advisory: https://github.com/vim/vim/security/advisories/GHSA-47gw-8gc3-mgcm
+
+- id: CVE-2026-10805
+  date: 2026-06
+  product: NetworkManager
+  language: C
+  title: Local privilege escalation via malformed MUD URLs in dhclient backend
+  cvss: 6.7
+  advisory: https://access.redhat.com/security/cve/CVE-2026-10805
+
+- id: CVE-2026-9795
+  date: 2026-05
+  product: Keycloak
+  language: Java
+  title: Privilege escalation via client scope mapping in fine-grained admin permissions
+  cvss: 7.3
+  advisory: https://access.redhat.com/security/cve/CVE-2026-9795
+
+- id: CVE-2026-33403
+  date: 2026-04
+  product: Pi-hole web
+  title: Reflected XSS in taillog.js
+  cvss: 6.1
+  advisory: https://github.com/pi-hole/web/security/advisories/GHSA-7xqw-r9pr-qv59
+
+- id: CVE-2026-33406
+  date: 2026-04
+  product: Pi-hole web
+  title: Stored HTML attribute injection via teleporter import
+  cvss: 5.4
+  advisory: https://github.com/pi-hole/web/security/advisories/GHSA-9rfm-c5g6-538p
+
+- id: CVE-2026-33404
+  date: 2026-04
+  product: Pi-hole web
+  title: Stored XSS on the Network page and dashboard
+  cvss: 3.4
+  advisory: https://github.com/pi-hole/web/security/advisories/GHSA-px6w-85wp-ww9v
+
+- id: CVE-2026-33405
+  date: 2026-04
+  product: Pi-hole web
+  title: Stored HTML injection in the Query Log details view
+  cvss: 3.1
+  advisory: https://github.com/pi-hole/web/security/advisories/GHSA-jx8x-mj2r-62vq
+
+- id: CVE-2026-30853
+  date: 2026-03
+  product: calibre
+  language: Python
+  title: Path traversal in RocketBook input leads to arbitrary file write
+  cvss: 5.0
+  advisory: https://github.com/kovidgoyal/calibre/security/advisories/GHSA-7mp7-rfrg-542x
+
+# FUXA: credited as "Analyst" (duplicate reports). Scores are CVSS v4.0, the only ones given.
+- id: CVE-2026-65984
+  date: 2026-08
+  product: FUXA
+  language: Node.js
+  title: Deleted or demoted users keep privileged sessions via JWT refresh
+  cvss: 7.5
+  advisory: https://github.com/frangoteam/FUXA/security/advisories/GHSA-rg7m-xwqc-mjw6
+
+- id: CVE-2026-67440
+  date: 2026-08
+  product: FUXA
+  language: Node.js
+  title: Unauthenticated Socket.IO read events expose network and device metadata
+  cvss: 6.9
+  advisory: https://github.com/frangoteam/FUXA/security/advisories/GHSA-rh5p-m38p-2w75
+
+- id: CVE-2026-65985
+  date: 2026-08
+  product: FUXA
+  language: Node.js
+  title: SSRF through the device-webapi-request event
+  cvss: 6.0
+  advisory: https://github.com/frangoteam/FUXA/security/advisories/GHSA-wrg6-49wh-46pw
+
+# Credited fixes without a CVE or advisory (id: none).
+
+- id: none
+  date: 2026-04
+  product: Bruno
+  language: Electron
+  title: Stored XSS in collection docs escalates to RCE via CSP bypass and unrestricted IPC
+  cvss: 9.0   # reporter's score: CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H
+  advisory: https://github.com/usebruno/bruno/releases/tag/v3.2.2   # credit: PR #7598, released in v3.2.2
+
+- id: none
+  date: 2026-08
+  product: MyÚčto
+  language: PHP
+  title: Permission check bypass via percent-encoded URLs, cross-company data leaks and more
+  severity: High   # highest of the reported findings; one entry for the whole report
+  advisory: https://github.com/radekhulan/myucto/releases/tag/v5.4.0   # security release crediting the report
+
+- id: none
+  date: 2026-05
+  product: MyInvoice
+  language: PHP
+  title: Cross-tenant bank transaction tampering, local file read and 2 more findings
+  cvss: 8.1   # highest of the 4 vendor-scored findings (8.1, 6.2, 5.4, 4.3)
+  advisory: https://github.com/radekhulan/myinvoice/blob/master/CHANGELOG.md#351--2026-05-13   # 3.5.1 security release crediting the report
+
+# GitHub advisories without a CVE (public, credited to andrejtomci).
+# Switch the id to the CVE if one is assigned later.
+
+- id: GHSA-w996-f2wq-x9c6
+  date: 2026-10
+  product: Argo CD
+  language: Go
+  title: Oversized OCI manifest exhausts repo-server memory
+  cvss: 6.5
+  advisory: https://github.com/argoproj/argo-cd/security/advisories/GHSA-w996-f2wq-x9c6
+
+- id: GHSA-jvhx-fg6j-8c9x
+  date: 2026-08
+  product: OpenEMR
+  language: PHP
+  title: Patient portal IDOR allows tampering with other patients' settings
+  cvss: 7.1
+  advisory: https://github.com/openemr/openemr/security/advisories/GHSA-jvhx-fg6j-8c9x
+
+- id: GHSA-c9wg-vrr9-65wj
+  date: 2026-08
+  product: OpenEMR
+  language: PHP
+  title: Patient portal IDOR allows writing payment records for other patients
+  cvss: 6.5
+  advisory: https://github.com/openemr/openemr/security/advisories/GHSA-c9wg-vrr9-65wj

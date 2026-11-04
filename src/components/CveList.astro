@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { SEVERITIES, publicId, searchText } from '../lib/cves';
+
+interface Props {
+  cves: CollectionEntry<'cves'>['data'][];
+  writeups: Map<string, string>;
+}
+const { cves, writeups } = Astro.props;
+
+const counts = SEVERITIES.map((s) => ({ severity: s, count: cves.filter((c) => c.severity === s).length }));
+const years = [...new Set(cves.map((c) => c.date.slice(0, 4)))].sort().reverse();
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+---
+<div data-cve-list>
+  <div class="vsum">
+    <div class="vbar" role="img" aria-label={counts.map((c) => `${c.count} ${c.severity}`).join(', ')}>
+      {counts.map((c) => <i data-sev={c.severity.toLowerCase()} style={`flex:${c.count}`}></i>)}
+    </div>
+  </div>
+  <div class="controls" data-controls hidden>
+    <div class="chips" role="group" aria-label="Filter by severity">
+      <button class="chip" type="button" data-sev-filter="all" aria-pressed="true">All <span>{cves.length}</span></button>
+      {counts.map((c) => (
+        <button class="chip" type="button" data-sev-filter={c.severity} data-sev={c.severity.toLowerCase()} aria-pressed="false"><i></i><b>{c.severity}</b> <span>{c.count}</span></button>
+      ))}
+    </div>
+    <select class="field" data-year aria-label="Year">
+      <option value="all">All years</option>
+      {years.map((y) => <option value={y}>{y} ({cves.filter((c) => c.date.startsWith(y)).length})</option>)}
+    </select>
+    <select class="field" data-sort aria-label="Sort">
+      <option value="new">Newest first</option>
+      <option value="cvss">Highest CVSS</option>
+    </select>
+    <input class="field search" type="search" data-search placeholder="Search product, bug class, ID" aria-label="Search vulnerabilities" />
+  </div>
+  <div data-rows>
+    {cves.map((c) => {
+      const writeup = writeups.get(c.id);
+      const id = publicId(c.id);
+      return (
+        <div class="vuln" data-cve={c.id} data-severity={c.severity} data-date={c.date} data-cvss={String(c.cvss ?? 0)} data-search={searchText(id, c.product, c.language, c.title)}>
+          <span class="mono">{id ?? 'No CVE'}</span>
+          <div>
+            <h3>{c.title}</h3>
+            <p>{[c.product, c.language, c.cvss !== undefined ? `CVSS ${c.cvss}` : '', c.date].filter(Boolean).join(' · ')}</p>
+            <div class="ext">
+              <a href={c.advisory}>{id ? 'Advisory ↗' : 'Fix ↗'}</a>
+              {writeup && <a href={writeup}>{isExternal(writeup) ? 'Writeup ↗' : 'Writeup'}</a>}
+              {c.poc && <a href={c.poc}>PoC ↗</a>}
+            </div>
+          </div>
+          <span class="pill" data-sev={c.severity.toLowerCase()}>{c.severity}</span>
+        </div>
+      );
+    })}
+  </div>
+  <div class="empty" data-empty hidden>No vulnerabilities match these filters.<button class="reset" type="button" data-reset>Clear filters</button></div>
+  <p class="sr-only" data-status role="status"></p>
+  <div class="pager" data-pager hidden><span class="mono" data-showing></span><div class="pages" data-pages></div></div>
+</div>
+<script>
+  import { enhanceCveList } from '../scripts/cve-list';
+  document.querySelectorAll<HTMLElement>('[data-cve-list]').forEach(enhanceCveList);
+</script>
