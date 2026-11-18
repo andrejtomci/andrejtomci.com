@@ -66,6 +66,30 @@
   cvss: 6.7
   advisory: https://access.redhat.com/security/cve/CVE-2026-10805
 
+- id: CVE-2026-9797
+  date: 2026-11
+  product: Keycloak
+  language: Java
+  title: Privilege escalation to realm-admin via client authentication manipulation
+  cvss: 6.5
+  advisory: https://access.redhat.com/security/cve/CVE-2026-9797
+
+- id: CVE-2026-124475   # previously GHSA-jvhx-fg6j-8c9x
+  date: 2026-11
+  product: OpenEMR
+  language: PHP
+  title: Patient portal IDOR allows tampering with other patients' settings
+  cvss: 7.1
+  advisory: https://github.com/openemr/openemr/security/advisories/GHSA-jvhx-fg6j-8c9x
+
+- id: CVE-2026-124476   # previously GHSA-c9wg-vrr9-65wj
+  date: 2026-11
+  product: OpenEMR
+  language: PHP
+  title: Patient portal IDOR allows writing payment records for other patients
+  cvss: 6.5
+  advisory: https://github.com/openemr/openemr/security/advisories/GHSA-c9wg-vrr9-65wj
+
 - id: CVE-2026-9795
   date: 2026-05
   product: Keycloak
@@ -171,19 +195,3 @@
   title: Oversized OCI manifest exhausts repo-server memory
   cvss: 6.5
   advisory: https://github.com/argoproj/argo-cd/security/advisories/GHSA-w996-f2wq-x9c6
-
-- id: GHSA-jvhx-fg6j-8c9x
-  date: 2026-08
-  product: OpenEMR
-  language: PHP
-  title: Patient portal IDOR allows tampering with other patients' settings
-  cvss: 7.1
-  advisory: https://github.com/openemr/openemr/security/advisories/GHSA-jvhx-fg6j-8c9x
-
-- id: GHSA-c9wg-vrr9-65wj
-  date: 2026-08
-  product: OpenEMR
-  language: PHP
-  title: Patient portal IDOR allows writing payment records for other patients
-  cvss: 6.5
-  advisory: https://github.com/openemr/openemr/security/advisories/GHSA-c9wg-vrr9-65wj
