@@ -63,7 +63,7 @@ if (recognition.length > 0) sections.push({ id: 'recognition', label: 'Recogniti
 if (site.email) sections.push({ id: 'contact', label: 'Contact' });
 
 stats.push({ value: site.bounty_reports ?? '', label: 'bounty reports accepted' });
-if (talks.length > 0) stats.push({ value: String(talks.length), label: 'talks' });
+if (talks.length > 0) stats.push({ value: String(talks.length), label: talks.length === 1 ? 'talk' : 'talks' });
 ---
 <Base title={site.name}>
   <div class="wrap">
