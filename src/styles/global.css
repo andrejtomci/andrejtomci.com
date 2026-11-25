@@ -93,19 +93,7 @@ h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .article .cves { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); }
 .article .cves ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
-.vsum { display: grid; gap: 10px; margin-top: 18px; }
-.vbar { display: flex; height: 8px; gap: 2px; border-radius: 99px; overflow: hidden; }
-.vbar i { background: currentColor; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font: 12px/1 var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; background: transparent; color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
-.chip:hover { border-color: var(--muted); }
-.chip i { width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
-.chip span { color: var(--muted); }
-.chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
-.chip[aria-pressed="true"] span { color: inherit; opacity: .7; }
-.chip[data-sev] b { font-weight: 400; color: var(--fg); }
-.chip[data-sev][aria-pressed="true"] b { color: var(--bg); }
 .field { font: 12.5px/1 var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
 .field:hover { border-color: var(--muted); }
 .search { flex: 1 1 200px; min-width: 0; }

@@ -1,7 +1,5 @@
 export type Severity = 'Critical' | 'High' | 'Medium' | 'Low';
 
-export const SEVERITIES: readonly Severity[] = ['Critical', 'High', 'Medium', 'Low'];
-
 export const PER_PAGE = 10;
 
 // A CVE ID, or a GitHub advisory ID for issues published without a CVE.
@@ -46,12 +44,10 @@ export interface CveRecord {
   id: string;
   date: string; // YYYY-MM
   cvss: number;
-  severity: Severity;
   search: string;
 }
 
 export interface CveQuery {
-  severity: Severity | 'all';
   year: string; // 'all' | 'YYYY'
   q: string;
   sort: 'new' | 'cvss';
@@ -71,7 +67,6 @@ function compareCvss(a: CveRecord, b: CveRecord): number {
 export function filterAndSort<T extends CveRecord>(records: T[], query: CveQuery): T[] {
   const q = query.q.trim().toLowerCase();
   const filtered = records.filter(r =>
-    (query.severity === 'all' || r.severity === query.severity) &&
     (query.year === 'all' || r.date.slice(0, 4) === query.year) &&
     (q === '' || r.search.includes(q)),
   );

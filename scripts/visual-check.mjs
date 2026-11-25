@@ -57,13 +57,14 @@ try {
       await page.screenshot({ path: `${OUT}/${label}.png`, fullPage: true });
 
       if (width === 1280 && colorScheme === 'light') {
-        const n = await page.locator('.vuln[data-severity="Critical"]').count();
-        check(n > 0 && n < 46, `Critical rows in DOM: ${n} (filter must narrow 46)`);
-        await page.click('[data-sev-filter="Critical"]');
+        const year = await page.locator('[data-year] option').nth(1).getAttribute('value');
+        const n = await page.locator(`.vuln[data-date^="${year}"]`).count();
+        check(n > 0 && n < 46, `${year} rows in DOM: ${n} (filter must narrow 46)`);
+        await page.selectOption('[data-year]', year);
         await page.waitForFunction((total) => document.querySelector('[data-showing]')?.textContent?.endsWith(`of ${total}`), n, { timeout: 5000 }).catch(() => {});
         const showing = await page.textContent('[data-showing]');
         const expected = `Showing 1–${Math.min(10, n)} of ${n}`;
-        check(showing === expected, `Critical filter shows "${showing}" (expected "${expected}")`);
+        check(showing === expected, `${year} filter shows "${showing}" (expected "${expected}")`);
         await page.reload({ waitUntil: 'networkidle' });
         let outline = null;
         for (let i = 0; i < 60; i++) {

@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { SEVERITIES, publicId, searchText } from '../lib/cves';
+import { publicId, searchText } from '../lib/cves';
 
 interface Props {
   cves: CollectionEntry<'cves'>['data'][];
@@ -8,23 +8,11 @@ interface Props {
 }
 const { cves, writeups } = Astro.props;
 
-const counts = SEVERITIES.map((s) => ({ severity: s, count: cves.filter((c) => c.severity === s).length }));
 const years = [...new Set(cves.map((c) => c.date.slice(0, 4)))].sort().reverse();
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 <div data-cve-list>
-  <div class="vsum">
-    <div class="vbar" role="img" aria-label={counts.map((c) => `${c.count} ${c.severity}`).join(', ')}>
-      {counts.map((c) => <i data-sev={c.severity.toLowerCase()} style={`flex:${c.count}`}></i>)}
-    </div>
-  </div>
   <div class="controls" data-controls hidden>
-    <div class="chips" role="group" aria-label="Filter by severity">
-      <button class="chip" type="button" data-sev-filter="all" aria-pressed="true">All <span>{cves.length}</span></button>
-      {counts.map((c) => (
-        <button class="chip" type="button" data-sev-filter={c.severity} data-sev={c.severity.toLowerCase()} aria-pressed="false"><i></i><b>{c.severity}</b> <span>{c.count}</span></button>
-      ))}
-    </div>
     <select class="field" data-year aria-label="Year">
       <option value="all">All years</option>
       {years.map((y) => <option value={y}>{y} ({cves.filter((c) => c.date.startsWith(y)).length})</option>)}
@@ -40,7 +28,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       const writeup = writeups.get(c.id);
       const id = publicId(c.id);
       return (
-        <div class="vuln" data-cve={c.id} data-severity={c.severity} data-date={c.date} data-cvss={String(c.cvss ?? 0)} data-search={searchText(id, c.product, c.language, c.title)}>
+        <div class="vuln" data-cve={c.id} data-date={c.date} data-cvss={String(c.cvss ?? 0)} data-search={searchText(id, c.product, c.language, c.title)}>
           <span class="mono">{id ?? 'No CVE'}</span>
           <div>
             <h3>{c.title}</h3>

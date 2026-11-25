@@ -25,7 +25,7 @@ test('publicId hides internal ids of entries without a CVE or advisory', () => {
 });
 
 const rec = (id: string, date: string, cvss: number, extra = ''): CveRecord =>
-  ({ id, date, cvss, severity: severityFromCvss(cvss), search: searchText(id, extra) });
+  ({ id, date, cvss, search: searchText(id, extra) });
 
 test('severity bands', () => {
   expect([10, 9.0, 8.9, 7.0, 6.9, 4.0, 3.9, 0.1].map(severityFromCvss))
@@ -34,7 +34,7 @@ test('severity bands', () => {
 test('searchText lowercases and skips empties', () => {
   expect(searchText('CVE-2024-1003', 'Example-HTTP', undefined, 'Rust', '')).toBe('cve-2024-1003 example-http rust');
 });
-const all: CveQuery = { severity: 'all', year: 'all', q: '', sort: 'new' };
+const all: CveQuery = { year: 'all', q: '', sort: 'new' };
 const list = [rec('CVE-2023-1001', '2023-10', 6.1, 'cms'), rec('CVE-2025-1002', '2025-09', 9.8, 'example-xml'),
               rec('CVE-2024-1003', '2024-11', 8.1, 'example-http'), rec('CVE-2025-1004', '2025-04', 9.8, 'router')];
 test('newest first by default', () => {
@@ -44,7 +44,7 @@ test('cvss sort breaks ties newest first', () => {
   expect(filterAndSort(list, { ...all, sort: 'cvss' }).map(r => r.id)).toEqual(['CVE-2025-1002', 'CVE-2025-1004', 'CVE-2024-1003', 'CVE-2023-1001']);
 });
 test('filters combine', () => {
-  expect(filterAndSort(list, { ...all, severity: 'Critical', year: '2025' }).map(r => r.id)).toEqual(['CVE-2025-1002', 'CVE-2025-1004']);
+  expect(filterAndSort(list, { ...all, year: '2025', q: 'router' }).map(r => r.id)).toEqual(['CVE-2025-1004']);
 });
 test('search trims, ignores case, matches id fragments', () => {
   expect(filterAndSort(list, { ...all, q: '  Example-HTTP ' }).map(r => r.id)).toEqual(['CVE-2024-1003']);
