@@ -72,6 +72,7 @@ if (talks.length > 0) stats.push({ value: String(talks.length), label: talks.len
       <Intro site={site} stats={stats} />
       {cves.length > 0 && (
         <Section id="vulnerabilities" title="Vulnerabilities" meta={`${vulnCountLabel(cves.map((c) => c.id))} · ${yearSpan(cves.map((c) => c.date))}`}>
+          {site.vulns_intro && <p class="sec-intro">{site.vulns_intro}</p>}
           <CveList cves={cves} writeups={writeups} />
         </Section>
       )}

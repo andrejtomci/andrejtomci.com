@@ -50,7 +50,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-s
 .toc a { display: block; padding: 3px 0; color: var(--muted); text-decoration: none; }
 .toc a:hover { color: var(--fg); }
 
-.head { font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.02; letter-spacing: -.015em; margin: 0; max-width: 15ch; text-wrap: balance; }
+.head { font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.02; letter-spacing: -.015em; margin: 0; max-width: 20ch; text-wrap: balance; }
 .mark { position: relative; padding: 0 .06em; background: linear-gradient(transparent 14%, var(--mark) 14%, var(--mark) 90%, transparent 90%); }
 .mark::after { content: ""; position: absolute; inset: 10% -.04em 6%; background: var(--fg); transform-origin: right center; animation: unredact .7s .6s cubic-bezier(.7, 0, .2, 1) forwards; }
 @keyframes unredact { to { transform: scaleX(0); } }
@@ -64,6 +64,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-s
 .sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--fg); padding-bottom: 10px; }
 .sec-h h2 { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; margin: 0; }
 .sec-h span { color: var(--muted); }
+.sec-intro { color: var(--fg2); max-width: 62ch; margin: 18px 0 0; }
 h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; margin: 0; }
 h3 a { color: var(--fg); text-decoration: none; }
 h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }

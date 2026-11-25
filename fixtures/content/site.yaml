@@ -8,5 +8,6 @@ linkedin: https://www.linkedin.com/in/example
 links:
   - { label: GitHub, handle: example, url: https://github.com/example }
   - { label: HackerOne, handle: example, url: https://hackerone.com/example }
+vulns_intro: Most of these came out of manual source review; a few were found by fuzzing.
 bounty_reports: "40+"
 contact_note: audits, talks, roles
