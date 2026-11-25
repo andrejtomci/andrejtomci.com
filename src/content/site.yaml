@@ -1,12 +1,10 @@
 name: Andrej Tomči
 role: Security Researcher
 headline: I find the bugs before {attackers} do.
-# DRAFT pitch: rewrite in your own words.
 pitch: >-
-  I hunt vulnerabilities in open-source software and the services built on it,
-  from identity and DevOps platforms to editors and medical imaging, partly with
-  an AI bug-hunting harness I built myself. Available for audits, bounty work
-  and talks.
+  I find and report vulnerabilities in open-source software, such as Keycloak,
+  Gitea, Rancher and Vim. I'm also working on AI-assisted tooling for
+  vulnerability research.
 linkedin: https://www.linkedin.com/in/andrejtomci/
 links:
   - { label: GitHub, handle: andrejtomci, url: https://github.com/andrejtomci }
