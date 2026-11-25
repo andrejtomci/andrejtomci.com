@@ -39,6 +39,7 @@ name: Andrej Tomči
 role: Security Researcher
 location: ""            # optional; hidden when empty
 headline: I find the bugs before {attackers} do.   # {word} gets the highlight
+description: ...        # optional; search and link-preview text, up to 170 characters
 pitch: >-
   ...
 vulns_intro: >-        # optional; a paragraph under the Vulnerabilities heading

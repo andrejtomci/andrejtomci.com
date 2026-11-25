@@ -11,15 +11,25 @@ interface Props {
   title: string;
   description?: string;
   path?: string;
+  // Adds schema.org Person data for search engines; set on the home page.
+  person?: boolean;
 }
-const { title, path: pagePath } = Astro.props;
+const { title, path: pagePath, person } = Astro.props;
 
 const site = (await getEntry('site', 'site'))?.data;
-const fallbackDescription = site?.pitch ?? [site?.name, site?.role].filter(Boolean).join(', ');
+const fallbackDescription = site?.description ?? site?.pitch ?? [site?.name, site?.role].filter(Boolean).join(', ');
 const description = Astro.props.description ?? fallbackDescription;
 const canonical = new URL(pagePath ?? Astro.url.pathname, Astro.site);
 // Resolved against the project root (npm scripts run from there), so it works in dev and build alike.
 const hasOgImage = fs.existsSync(path.join(process.cwd(), 'public/og.png'));
+const personData = person && site ? {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: new URL('/', Astro.site).href,
+  sameAs: [site.linkedin, ...site.links.map((l) => l.url)].filter(Boolean),
+} : undefined;
 ---
 <html lang="en">
   <head>
@@ -35,7 +45,10 @@ const hasOgImage = fs.existsSync(path.join(process.cwd(), 'public/og.png'));
     <meta property="og:type" content="website" />
     {hasOgImage && <meta property="og:image" content={new URL('/og.png', Astro.site).href} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f5f5f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {personData && <script type="application/ld+json" set:html={JSON.stringify(personData)} />}
   </head>
   <body>
     <slot />

@@ -38,6 +38,7 @@ const site = defineCollection({
     location: z.string().optional(),
     headline: z.string().optional(),
     pitch: z.string().optional(),
+    description: z.string().max(170).optional(),
     vulns_intro: z.string().optional(),
     email: z.string().optional(),
     linkedin: httpUrl().optional(),

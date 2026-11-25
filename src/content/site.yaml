@@ -1,6 +1,10 @@
 name: Andrej Tomči
 role: Security Consultant & Penetration Tester
 headline: Penetration testing, vulnerability research and applied AI.
+description: >-
+  Security consultant and penetration tester working on vulnerability research
+  and applied AI, with CVEs in Keycloak, Gitea, Rancher, Apache ActiveMQ, Vim
+  and OpenEMR.
 pitch: >-
   Andrej is a security consultant and penetration tester. With experience
   ranging from an internal security team in academia to external consulting in

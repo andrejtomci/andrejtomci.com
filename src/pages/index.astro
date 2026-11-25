@@ -60,7 +60,7 @@ const summary = [
   site.bounty_reports ? `${site.bounty_reports} bounty reports accepted.` : '',
 ].filter(Boolean).join(' ');
 ---
-<Base title={site.name}>
+<Base title={site.role ? `${site.name}, ${site.role}` : site.name} person>
   <div class="wrap">
     <Sidebar site={site} sections={sections} />
     <main>
