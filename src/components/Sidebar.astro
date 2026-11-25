@@ -6,18 +6,20 @@ interface Props {
   sections: { id: string; label: string }[];
 }
 const { site, sections } = Astro.props;
+// The profile name from a URL like https://www.linkedin.com/in/<name>/
+const linkedinHandle = site.linkedin ? new URL(site.linkedin).pathname.split('/').filter(Boolean).pop() : undefined;
 ---
 <aside class="side">
   <h1 class="name">{site.name}</h1>
   {(site.role || site.location) && (
     <p class="role">{site.role}{site.role && site.location && <br />}{site.location}</p>
   )}
-  {site.linkedin && (
-    <a class="primary" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-  )}
   <ul class="links">
     {site.email && (
       <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    )}
+    {site.linkedin && (
+      <li><span>LinkedIn</span><a href={site.linkedin} target="_blank" rel="noopener">{linkedinHandle}</a></li>
     )}
     {site.links.map((l) => (
       <li><span>{l.label}</span><a href={l.url} target="_blank" rel="noopener">{l.handle}</a></li>

@@ -40,8 +40,6 @@ body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-s
 .mono { font-family: var(--mono); font-size: 13px; }
 .name { font-family: var(--serif); font-weight: 400; font-size: clamp(2.8rem, 6vw, 3.6rem); line-height: 1; letter-spacing: -.01em; margin: 0 0 10px; }
 .role { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; text-wrap: balance; }
-.primary { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 10px 16px; background: var(--fg); color: var(--bg); border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; }
-.primary:focus-visible { outline-color: var(--fg); }
 .links { list-style: none; padding: 0; margin: 22px 0 0; }
 .links li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 4px 0; font-size: 14px; }
 .links li > span { color: var(--muted); }
