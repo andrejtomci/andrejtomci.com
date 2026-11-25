@@ -1,6 +1,6 @@
 import { test, expect } from 'vitest';
 import {
-  byDateDesc, workTitle, plural, hostLabel, readingMinutes, splitHeadline, writeupLinks, yearSpan,
+  byDateDesc, workTitle, plural, hostLabel, readingMinutes, splitHeadline, writeupLinks, yearSpan, monthLabel, listJoin, cveSummary,
 } from './sections';
 
 test('byDateDesc mixes month and day dates and is stable', () => {
@@ -33,4 +33,22 @@ test('writeupLinks maps CVEs and rejects unknown ids', () => {
 });
 test('yearSpan', () => {
   expect([yearSpan(['2021-03', '2026-09', '2024-01']), yearSpan(['2025-01']), yearSpan([])]).toEqual(['2021–2026', '2025', '']);
+});
+test('monthLabel', () => {
+  expect([monthLabel('2026-11'), monthLabel('2026-03', true)]).toEqual(['Nov 2026', 'March 2026']);
+});
+test('listJoin', () => {
+  expect([listJoin([]), listJoin(['a']), listJoin(['a', 'b']), listJoin(['a', 'b', 'c'])]).toEqual(['', 'a', 'a and b', 'a, b and c']);
+});
+test('cveSummary counts only CVEs and lists featured or most frequent products', () => {
+  const list = [
+    { id: 'CVE-2026-1', date: '2026-05', product: 'Vim' },
+    { id: 'CVE-2026-2', date: '2026-03', product: 'Gitea' },
+    { id: 'CVE-2026-3', date: '2026-09', product: 'Gitea' },
+    { id: 'GHSA-w996-f2wq-x9c6', date: '2026-01', product: 'Argo CD' },
+  ];
+  expect(cveSummary(list)).toBe('3 CVEs since March 2026, in Gitea and Vim.');
+  expect(cveSummary(list, ['Vim'])).toBe('3 CVEs since March 2026, in Vim and others.');
+  expect(cveSummary(list, [], 1)).toBe('3 CVEs since March 2026, in Gitea and others.');
+  expect(cveSummary([{ id: 'none-1', date: '2026-01', product: 'X' }])).toBe('');
 });

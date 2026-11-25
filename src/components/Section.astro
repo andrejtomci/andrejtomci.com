@@ -7,6 +7,6 @@ interface Props {
 const { id, title, meta } = Astro.props;
 ---
 <section class="sec" id={id}>
-  <div class="sec-h"><h2>{title}</h2>{meta && <span class="mono">{meta}</span>}</div>
+  <div class="sec-h"><h2>{title}</h2>{meta && <span>{meta}</span>}</div>
   <slot />
 </section>

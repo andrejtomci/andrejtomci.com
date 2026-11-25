@@ -6,32 +6,25 @@ interface Props {
   sections: { id: string; label: string }[];
 }
 const { site, sections } = Astro.props;
-const linkedinHandle = site.linkedin
-  ? new URL(site.linkedin).pathname.replace(/^\/+|\/+$/g, '')
-  : undefined;
 ---
 <aside class="side">
-  <p class="mono domain">andrejtomci.com</p>
   <h1 class="name">{site.name}</h1>
   {(site.role || site.location) && (
     <p class="role">{site.role}{site.role && site.location && <br />}{site.location}</p>
   )}
   {site.linkedin && (
-    <a class="primary" href={site.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="primary" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
   )}
   <ul class="links">
     {site.email && (
-      <li><span>Email</span><a class="mono" href={`mailto:${site.email}`}>{site.email}</a></li>
-    )}
-    {site.linkedin && (
-      <li><span>LinkedIn</span><a class="mono" href={site.linkedin} target="_blank" rel="noopener">{linkedinHandle}</a></li>
+      <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
     )}
     {site.links.map((l) => (
-      <li><span>{l.label}</span><a class="mono" href={l.url} target="_blank" rel="noopener">{l.handle}</a></li>
+      <li><span>{l.label}</span><a href={l.url} target="_blank" rel="noopener">{l.handle}</a></li>
     ))}
   </ul>
   {sections.length > 0 && (
-    <nav class="toc mono" aria-label="Sections">
+    <nav class="toc" aria-label="Sections">
       {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
     </nav>
   )}

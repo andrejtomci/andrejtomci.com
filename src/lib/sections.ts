@@ -56,3 +56,33 @@ export function yearSpan(dates: string[]): string {
   const max = Math.max(...years);
   return min === max ? String(min) : `${min}–${max}`;
 }
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const LONG_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+// '2026-11' -> 'Nov 2026' (or 'November 2026' with long = true).
+export function monthLabel(date: string, long = false): string {
+  const month = Number(date.slice(5, 7));
+  return `${(long ? LONG_MONTHS : MONTHS)[month - 1]} ${date.slice(0, 4)}`;
+}
+
+// ['a', 'b', 'c'] -> 'a, b and c'
+export function listJoin(items: string[]): string {
+  if (items.length < 2) return items.join('');
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+// One sentence for the intro, e.g. "20 CVEs since March 2026, in Keycloak, Gitea and others."
+// Lists `featured` products when given, otherwise the products with the most CVEs.
+export function cveSummary(cves: { id: string; date: string; product: string }[], featured: string[] = [], limit = 6): string {
+  const real = cves.filter((c) => c.id.startsWith('CVE-'));
+  if (real.length === 0) return '';
+  const earliest = real.map((c) => c.date).sort()[0];
+  const counts = new Map<string, number>();
+  for (const c of real) counts.set(c.product, (counts.get(c.product) ?? 0) + 1);
+  const byCount = [...counts.keys()].sort((a, b) => counts.get(b)! - counts.get(a)!);
+  const shown = (featured.length > 0 ? featured : byCount).slice(0, limit);
+  const more = byCount.some((p) => !shown.includes(p));
+  const products = more ? `${shown.join(', ')} and others` : listJoin(shown);
+  return `${plural(real.length, 'CVE')} since ${monthLabel(earliest, true)}, in ${products}.`;
+}

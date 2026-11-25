@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { publicId, searchText } from '../lib/cves';
+import { monthLabel } from '../lib/sections';
 
 interface Props {
   cves: CollectionEntry<'cves'>['data'][];
@@ -9,14 +10,15 @@ interface Props {
 const { cves, writeups } = Astro.props;
 
 const years = [...new Set(cves.map((c) => c.date.slice(0, 4)))].sort().reverse();
-const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 <div data-cve-list>
   <div class="controls" data-controls hidden>
-    <select class="field" data-year aria-label="Year">
-      <option value="all">All years</option>
-      {years.map((y) => <option value={y}>{y} ({cves.filter((c) => c.date.startsWith(y)).length})</option>)}
-    </select>
+    {years.length > 1 && (
+      <select class="field" data-year aria-label="Year">
+        <option value="all">All years</option>
+        {years.map((y) => <option value={y}>{y} ({cves.filter((c) => c.date.startsWith(y)).length})</option>)}
+      </select>
+    )}
     <select class="field" data-sort aria-label="Sort">
       <option value="new">Newest first</option>
       <option value="cvss">Highest CVSS</option>
@@ -29,24 +31,30 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       const id = publicId(c.id);
       return (
         <div class="vuln" data-cve={c.id} data-date={c.date} data-cvss={String(c.cvss ?? 0)} data-search={searchText(id, c.product, c.language, c.title)}>
-          <span class="mono">{id ?? 'No CVE'}</span>
-          <div>
-            <h3>{c.title}</h3>
-            <p>{[c.product, c.language, c.cvss !== undefined ? `CVSS ${c.cvss}` : '', c.date].filter(Boolean).join(' · ')}</p>
-            <div class="ext">
-              <a href={c.advisory}>{id ? 'Advisory ↗' : 'Fix ↗'}</a>
-              {writeup && <a href={writeup}>{isExternal(writeup) ? 'Writeup ↗' : 'Writeup'}</a>}
-              {c.poc && <a href={c.poc}>PoC ↗</a>}
-            </div>
+          <div class="v-where">
+            <span class="v-product" data-hl>{c.product}</span>
+            <span class="v-date">{monthLabel(c.date)}</span>
           </div>
-          <span class="pill" data-sev={c.severity.toLowerCase()}>{c.severity}</span>
+          <div class="v-what">
+            <h3><a href={c.advisory} data-hl>{c.title}</a></h3>
+            <p class="v-sub">
+              {id ? <span class="mono" data-hl>{id}</span> : <span>No CVE, credited in the fix</span>}
+              {c.language && <span data-hl>{c.language}</span>}
+              {writeup && <a href={writeup}>Writeup</a>}
+              {c.poc && <a href={c.poc}>PoC</a>}
+            </p>
+          </div>
+          <div class="v-score" data-sev={c.severity.toLowerCase()}>
+            {c.cvss !== undefined && <b><span class="sr-only">CVSS </span>{c.cvss.toFixed(1)}</b>}
+            <span>{c.severity}</span>
+          </div>
         </div>
       );
     })}
   </div>
   <div class="empty" data-empty hidden>No vulnerabilities match these filters.<button class="reset" type="button" data-reset>Clear filters</button></div>
   <p class="sr-only" data-status role="status"></p>
-  <div class="pager" data-pager hidden><span class="mono" data-showing></span><div class="pages" data-pages></div></div>
+  <div class="pager" data-pager hidden><span data-showing></span><div class="pages" data-pages></div></div>
 </div>
 <script>
   import { enhanceCveList } from '../scripts/cve-list';

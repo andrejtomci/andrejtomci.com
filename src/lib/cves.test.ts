@@ -12,10 +12,10 @@ test('VULN_ID accepts CVE and GHSA ids only', () => {
 test('vulnCountLabel counts GHSA ids separately', () => {
   expect(vulnCountLabel(['CVE-2026-1'])).toBe('1 CVE');
   expect(vulnCountLabel(['CVE-2026-1', 'CVE-2026-2'])).toBe('2 CVEs');
-  expect(vulnCountLabel(['CVE-2026-1', 'CVE-2026-2', 'GHSA-w996-f2wq-x9c6'])).toBe('2 CVEs · 1 GitHub advisory');
-  expect(vulnCountLabel(['CVE-2026-1', 'GHSA-w996-f2wq-x9c6', 'GHSA-xxxx-yyyy-zzzz'])).toBe('1 CVE · 2 GitHub advisories');
-  expect(vulnCountLabel(['CVE-2026-1', 'none-1'])).toBe('1 CVE · 1 credited fix');
-  expect(vulnCountLabel(['CVE-2026-1', 'GHSA-w996-f2wq-x9c6', 'none-1', 'none-2'])).toBe('1 CVE · 1 GitHub advisory · 2 credited fixes');
+  expect(vulnCountLabel(['CVE-2026-1', 'CVE-2026-2', 'GHSA-w996-f2wq-x9c6'])).toBe('2 CVEs and 1 GitHub advisory');
+  expect(vulnCountLabel(['CVE-2026-1', 'GHSA-w996-f2wq-x9c6', 'GHSA-xxxx-yyyy-zzzz'])).toBe('1 CVE and 2 GitHub advisories');
+  expect(vulnCountLabel(['CVE-2026-1', 'none-1'])).toBe('1 CVE and 1 credited fix');
+  expect(vulnCountLabel(['CVE-2026-1', 'GHSA-w996-f2wq-x9c6', 'none-1', 'none-2'])).toBe('1 CVE, 1 GitHub advisory and 2 credited fixes');
 });
 
 test('publicId hides internal ids of entries without a CVE or advisory', () => {
@@ -53,13 +53,16 @@ test('search trims, ignores case, matches id fragments', () => {
 test('filterAndSort does not mutate input', () => {
   const copy = [...list]; filterAndSort(list, { ...all, sort: 'cvss' }); expect(list).toEqual(copy);
 });
+test('pages hold 50 by default', () => {
+  expect(paginate(Array.from({ length: 60 }, (_, i) => i), 1)).toMatchObject({ pages: 2, from: 1, to: 50 });
+});
 test('paginate slices and reports range', () => {
-  const p = paginate(Array.from({ length: 46 }, (_, i) => i), 2);
+  const p = paginate(Array.from({ length: 46 }, (_, i) => i), 2, 10);
   expect(p).toMatchObject({ page: 2, pages: 5, total: 46, from: 11, to: 20 });
   expect(p.items).toEqual([10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
 });
 test('paginate clamps page to available pages', () => {
-  expect(paginate(Array.from({ length: 12 }, (_, i) => i), 5)).toMatchObject({ page: 2, pages: 2, from: 11, to: 12 });
+  expect(paginate(Array.from({ length: 12 }, (_, i) => i), 5, 10)).toMatchObject({ page: 2, pages: 2, from: 11, to: 12 });
   expect(paginate([], 3)).toMatchObject({ page: 1, pages: 1, total: 0, from: 0, to: 0, items: [] });
   expect(paginate([1, 2], 0)).toMatchObject({ page: 1 });
 });

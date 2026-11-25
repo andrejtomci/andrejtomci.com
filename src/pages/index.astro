@@ -6,14 +6,13 @@ import Intro from '../components/Intro.astro';
 import Section from '../components/Section.astro';
 import CveList from '../components/CveList.astro';
 import { compareNew, vulnCountLabel } from '../lib/cves';
-import { byDateDesc, plural, yearSpan, workTitle, hostLabel, readingMinutes, writeupLinks } from '../lib/sections';
+import { byDateDesc, plural, workTitle, hostLabel, readingMinutes, writeupLinks, monthLabel, cveSummary } from '../lib/sections';
 
 const entry = await getEntry('site', 'site');
 if (!entry) throw new Error('Missing site entry');
 const site = entry.data;
 
 const sections: { id: string; label: string }[] = [];
-const stats: { value: string; label: string }[] = [];
 
 // Same order the client script uses (date desc, then id desc), so JS and no-JS agree.
 const cves = (await getCollection('cves')).map((e) => e.data).sort(compareNew);
@@ -24,21 +23,19 @@ const writeups = writeupLinks(
 );
 if (cves.length > 0) {
   sections.push({ id: 'vulnerabilities', label: 'Vulnerabilities' });
-  stats.push({ value: String(cves.filter((c) => c.id.startsWith('CVE-')).length), label: 'CVEs assigned' });
 }
 
 const talks = byDateDesc((await getCollection('talks')).map((e) => e.data));
 if (talks.length > 0) sections.push({ id: 'talks', label: 'Talks' });
 
 const tools = (await getCollection('tools')).map((e) => e.data);
-type WorkRow = { kind: 'Writeup' | 'Tool'; date: string; title: string; href?: string; external?: boolean; text: string; meta: string };
+type WorkRow = { kind: 'Writeup' | 'Tool'; date: string; title: string; href?: string; text: string; meta: string };
 const workRows: WorkRow[] = byDateDesc<WorkRow>([
   ...writeupEntries.map((w): WorkRow => ({
     kind: 'Writeup',
     date: w.data.date.toISOString().slice(0, 10),
     title: w.data.title,
     href: w.data.url ?? `/writeups/${w.id}/`,
-    external: Boolean(w.data.url),
     text: w.data.summary,
     meta: w.data.url ? hostLabel(w.data.url) : `${readingMinutes(w.body ?? '')} min read`,
   })),
@@ -48,7 +45,7 @@ const workRows: WorkRow[] = byDateDesc<WorkRow>([
     title: t.name,
     href: t.url,
     text: t.description,
-    meta: `${hostLabel(t.url)} · ${t.tags.join(', ')}`,
+    meta: [hostLabel(t.url), ...t.tags].join(', '),
   })),
 ]);
 if (workRows.length > 0) sections.push({ id: 'work', label: workTitle(writeupEntries.length > 0, tools.length > 0) });
@@ -62,16 +59,18 @@ if (recognition.length > 0) sections.push({ id: 'recognition', label: 'Recogniti
 
 if (site.email) sections.push({ id: 'contact', label: 'Contact' });
 
-stats.push({ value: site.bounty_reports ?? '', label: 'bounty reports accepted' });
-if (talks.length > 0) stats.push({ value: String(talks.length), label: talks.length === 1 ? 'talk' : 'talks' });
+const summary = [
+  cveSummary(cves, site.featured_products),
+  site.bounty_reports ? `${site.bounty_reports} bounty reports accepted.` : '',
+].filter(Boolean).join(' ');
 ---
 <Base title={site.name}>
   <div class="wrap">
     <Sidebar site={site} sections={sections} />
     <main>
-      <Intro site={site} stats={stats} />
+      <Intro site={site} summary={summary} />
       {cves.length > 0 && (
-        <Section id="vulnerabilities" title="Vulnerabilities" meta={`${vulnCountLabel(cves.map((c) => c.id))} · ${yearSpan(cves.map((c) => c.date))}`}>
+        <Section id="vulnerabilities" title="Vulnerabilities" meta={vulnCountLabel(cves.map((c) => c.id))}>
           {site.vulns_intro && <p class="sec-intro">{site.vulns_intro}</p>}
           <CveList cves={cves} writeups={writeups} />
         </Section>
@@ -80,15 +79,15 @@ if (talks.length > 0) stats.push({ value: String(talks.length), label: talks.len
         <Section id="talks" title="Talks" meta={plural(talks.length, 'talk')}>
           {talks.map((t) => (
             <div class="row">
-              <span class="mono">{t.date}</span>
+              <span class="when">{monthLabel(t.date)}</span>
               <div>
                 <h3>{t.title}</h3>
-                <p>{t.kind} · {t.event}{t.city ? `, ${t.city}` : ''}</p>
+                <p>{t.kind} at {t.event}{t.city ? `, ${t.city}` : ''}</p>
                 {(t.event_url || t.slides || t.video) && (
                   <div class="ext">
-                    {t.event_url && <a href={t.event_url}>Event ↗</a>}
-                    {t.slides && <a href={t.slides}>Slides ↗</a>}
-                    {t.video && <a href={t.video}>Video ↗</a>}
+                    {t.event_url && <a href={t.event_url}>Event</a>}
+                    {t.slides && <a href={t.slides}>Slides</a>}
+                    {t.video && <a href={t.video}>Video</a>}
                   </div>
                 )}
               </div>
@@ -100,9 +99,9 @@ if (talks.length > 0) stats.push({ value: String(talks.length), label: talks.len
         <Section id="work" title={workTitle(writeupEntries.length > 0, tools.length > 0)} meta={workMeta}>
           {workRows.map((w) => (
             <div class="row">
-              <span class="mono"><span class="kind">{w.kind}</span>{w.date.slice(0, 7)}</span>
+              <span class="when"><span class="kind">{w.kind}</span>{monthLabel(w.date)}</span>
               <div>
-                <h3>{w.href ? <a href={w.href}>{w.title}{w.external ? ' ↗' : ''}</a> : w.title}</h3>
+                <h3>{w.href ? <a href={w.href}>{w.title}</a> : w.title}</h3>
                 <p>{w.text}</p>
                 <p class="dim">{w.meta}</p>
               </div>
@@ -114,10 +113,10 @@ if (talks.length > 0) stats.push({ value: String(talks.length), label: talks.len
         <Section id="recognition" title="Recognition" meta={plural(recognition.length, 'entry', 'entries')}>
           {recognition.map((r) => (
             <div class="row">
-              <span class="mono">{r.date}</span>
+              <span class="when">{monthLabel(r.date)}</span>
               <div>
                 <h3>{r.url ? <a href={r.url}>{r.title}</a> : r.title}</h3>
-                <p class="dim">{r.org} · {r.kind}</p>
+                <p class="dim">{r.kind}, {r.org}</p>
               </div>
             </div>
           ))}
@@ -130,6 +129,7 @@ if (talks.length > 0) stats.push({ value: String(talks.length), label: talks.len
           <span class="sr-only" data-copy-status role="status"></span>
         </Section>
       )}
+      <footer class="foot">© {new Date().getFullYear()} {site.name}</footer>
     </main>
   </div>
   <script>

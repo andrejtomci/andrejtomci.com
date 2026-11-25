@@ -20,13 +20,13 @@ const date = entry.data.date.toISOString().slice(0, 10);
   <article class="article">
     <a class="back" href="/">← andrejtomci.com</a>
     <h1>{entry.data.title}</h1>
-    <p class="byline mono">{date} · {readingMinutes(entry.body ?? '')} min read</p>
+    <p class="byline">{date}, {readingMinutes(entry.body ?? '')} min read</p>
     <Content />
     {cves.length > 0 && (
       <div class="cves">
-        <span class="mono">Advisories</span>
+        <span>Advisories</span>
         <ul>
-          {cves.map((c) => <li><a class="mono" href={c.advisory}>{publicId(c.id) ?? c.title} ↗</a></li>)}
+          {cves.map((c) => <li><a class="mono" href={c.advisory}>{publicId(c.id) ?? c.title}</a></li>)}
         </ul>
       </div>
     )}

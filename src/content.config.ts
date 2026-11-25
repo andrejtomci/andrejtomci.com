@@ -42,6 +42,7 @@ const site = defineCollection({
     email: z.string().optional(),
     linkedin: httpUrl().optional(),
     links: z.array(z.object({ label: z.string(), handle: z.string(), url: httpUrl() })).default([]),
+    featured_products: z.array(z.string()).default([]),
     bounty_reports: z.string().optional(),
     contact_note: z.string().optional(),
   }),

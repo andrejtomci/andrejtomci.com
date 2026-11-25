@@ -1,6 +1,6 @@
 export type Severity = 'Critical' | 'High' | 'Medium' | 'Low';
 
-export const PER_PAGE = 10;
+export const PER_PAGE = 50;
 
 // A CVE ID, or a GitHub advisory ID for issues published without a CVE.
 export const VULN_ID = /^(CVE-\d{4}-\d{4,}|GHSA(-[23456789cfghjmpqrvwx]{4}){3})$/;
@@ -19,11 +19,12 @@ export function vulnCountLabel(ids: string[]): string {
   const cves = ids.filter((id) => id.startsWith('CVE-')).length;
   const advisories = ids.filter((id) => id.startsWith('GHSA-')).length;
   const fixes = ids.length - cves - advisories;
-  return [
+  const parts = [
     count(cves, 'CVE', 'CVEs'),
     advisories > 0 ? count(advisories, 'GitHub advisory', 'GitHub advisories') : '',
     fixes > 0 ? count(fixes, 'credited fix', 'credited fixes') : '',
-  ].filter(Boolean).join(' · ');
+  ].filter(Boolean);
+  return parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
 }
 
 export function severityFromCvss(cvss: number): Severity {

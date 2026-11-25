@@ -1,6 +1,6 @@
 name: Andrej Tomči
 role: Security Consultant & Penetration Tester
-headline: Penetration testing, vulnerability research and {practical AI}.
+headline: Penetration testing, vulnerability research and practical AI.
 pitch: >-
   Andrej is a security consultant and penetration tester. With experience
   ranging from an internal security team in academia to external consulting in
@@ -8,6 +8,7 @@ pitch: >-
   one world into the other. He's increasingly interested in practical AI use
   cases beyond the hype: the things that are truly useful, for security and
   everyday life alike.
+featured_products: [Keycloak, Gitea, Rancher, Apache ActiveMQ, Vim, OpenEMR]
 vulns_intro: >-
   A self-built AI bug-hunting harness does much of the searching, run against
   open-source software from identity and DevOps platforms to editors and
