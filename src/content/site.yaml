@@ -2,9 +2,12 @@ name: Andrej Tomči
 role: Security Researcher
 headline: I find the bugs before {attackers} do.
 pitch: >-
-  I find and report vulnerabilities in open-source software, such as Keycloak,
-  Gitea, Rancher and Vim. I'm also working on AI-assisted tooling for
-  vulnerability research.
+  Andrej is a security consultant and penetration tester. With experience
+  ranging from an internal security team in academia to external consulting in
+  corporate settings, he likes to build on that breadth, bringing lessons from
+  one world into the other. He's increasingly interested in practical AI use
+  cases beyond the hype: the things that are truly useful, for security and
+  everyday life alike.
 linkedin: https://www.linkedin.com/in/andrejtomci/
 links:
   - { label: GitHub, handle: andrejtomci, url: https://github.com/andrejtomci }
