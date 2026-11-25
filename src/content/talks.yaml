@@ -4,4 +4,12 @@
   city: Brno
   kind: Talk
   event_url: https://owasp.org/meetings/9b9ce60a-9a68-4951-85b4-4f0104e870c6
+  slides: https://owasp.org/www-chapter-czech-republic/slides/llms_vuln_research.pdf
   video: https://www.youtube.com/watch?v=-gbY4v9tm0o
+
+- date: 2022-04
+  title: Red Team Infrastructure Automation
+  event: OWASP Czech Republic chapter meeting
+  city: Brno
+  kind: Talk
+  event_url: https://www.eventbrite.com/e/owasp-czech-chapter-meeting-registration-301301901097/
