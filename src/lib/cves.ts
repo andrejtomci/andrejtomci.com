@@ -13,20 +13,6 @@ export function publicId(id: string): string | undefined {
   return VULN_ID.test(id) ? id : undefined;
 }
 
-// "11 CVEs", "11 CVEs · 1 GitHub advisory · 1 credited fix"; only CVE IDs count as CVEs.
-export function vulnCountLabel(ids: string[]): string {
-  const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-  const cves = ids.filter((id) => id.startsWith('CVE-')).length;
-  const advisories = ids.filter((id) => id.startsWith('GHSA-')).length;
-  const fixes = ids.length - cves - advisories;
-  const parts = [
-    count(cves, 'CVE', 'CVEs'),
-    advisories > 0 ? count(advisories, 'GitHub advisory', 'GitHub advisories') : '',
-    fixes > 0 ? count(fixes, 'credited fix', 'credited fixes') : '',
-  ].filter(Boolean);
-  return parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
-}
-
 export function severityFromCvss(cvss: number): Severity {
   if (cvss >= 9.0) return 'Critical';
   if (cvss >= 7.0) return 'High';

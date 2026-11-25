@@ -5,8 +5,8 @@ import Sidebar from '../components/Sidebar.astro';
 import Intro from '../components/Intro.astro';
 import Section from '../components/Section.astro';
 import CveList from '../components/CveList.astro';
-import { compareNew, vulnCountLabel } from '../lib/cves';
-import { byDateDesc, plural, workTitle, hostLabel, readingMinutes, writeupLinks, monthLabel, cveSummary } from '../lib/sections';
+import { compareNew } from '../lib/cves';
+import { byDateDesc, workTitle, hostLabel, readingMinutes, writeupLinks, monthLabel, cveSummary } from '../lib/sections';
 
 const entry = await getEntry('site', 'site');
 if (!entry) throw new Error('Missing site entry');
@@ -49,10 +49,6 @@ const workRows: WorkRow[] = byDateDesc<WorkRow>([
   })),
 ]);
 if (workRows.length > 0) sections.push({ id: 'work', label: workTitle(writeupEntries.length > 0, tools.length > 0) });
-const workMeta = [
-  writeupEntries.length > 0 ? plural(writeupEntries.length, 'writeup') : '',
-  tools.length > 0 ? plural(tools.length, 'tool') : '',
-].filter(Boolean).join(' · ');
 
 const recognition = byDateDesc((await getCollection('recognition')).map((e) => e.data));
 if (recognition.length > 0) sections.push({ id: 'recognition', label: 'Recognition' });
@@ -70,13 +66,13 @@ const summary = [
     <main>
       <Intro site={site} summary={summary} />
       {cves.length > 0 && (
-        <Section id="vulnerabilities" title="Vulnerabilities" meta={vulnCountLabel(cves.map((c) => c.id))}>
+        <Section id="vulnerabilities" title="Vulnerabilities">
           {site.vulns_intro && <p class="sec-intro">{site.vulns_intro}</p>}
           <CveList cves={cves} writeups={writeups} />
         </Section>
       )}
       {talks.length > 0 && (
-        <Section id="talks" title="Talks" meta={plural(talks.length, 'talk')}>
+        <Section id="talks" title="Talks">
           {talks.map((t) => (
             <div class="row">
               <span class="when">{monthLabel(t.date)}</span>
@@ -96,7 +92,7 @@ const summary = [
         </Section>
       )}
       {workRows.length > 0 && (
-        <Section id="work" title={workTitle(writeupEntries.length > 0, tools.length > 0)} meta={workMeta}>
+        <Section id="work" title={workTitle(writeupEntries.length > 0, tools.length > 0)}>
           {workRows.map((w) => (
             <div class="row">
               <span class="when"><span class="kind">{w.kind}</span>{monthLabel(w.date)}</span>
@@ -110,7 +106,7 @@ const summary = [
         </Section>
       )}
       {recognition.length > 0 && (
-        <Section id="recognition" title="Recognition" meta={plural(recognition.length, 'entry', 'entries')}>
+        <Section id="recognition" title="Recognition">
           {recognition.map((r) => (
             <div class="row">
               <span class="when">{monthLabel(r.date)}</span>

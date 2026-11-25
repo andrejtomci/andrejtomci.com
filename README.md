@@ -67,7 +67,7 @@ contact_note: audits, talks, roles   # optional
 
 - Severity defaults to the CVSS v3 bands: 9.0–10.0 Critical, 7.0–8.9 High, 4.0–6.9 Medium, 0.1–3.9 Low. Setting `severity` overrides it, for vendors that rate differently.
 - A duplicate ID fails the build.
-- For a fix that credits you but has no CVE or advisory (for example a release note), write `id: none`. The row shows "No CVE", its link reads "Fix ↗", and it is counted as a "credited fix". Without a CVSS score, set `severity` instead of `cvss`.
+- For a fix that credits you but has no CVE or advisory (for example a release note), write `id: none`. The row shows "No CVE assigned" and its title links to the fix. Without a CVSS score, set `severity` instead of `cvss`.
 - List a GitHub advisory by its GHSA ID only while it has no CVE; once a CVE is assigned, switch the `id` to the CVE. Only list advisories that are already public. GHSA entries are counted separately ("10 CVEs · 1 GitHub advisory") and not in the "CVEs assigned" stat.
 - The Writeup link on a CVE row comes from the writeup frontmatter, so each link is recorded in one place.
 - A CVE ID in a writeup's `cves` that doesn't appear in `cves.yaml` fails the build.

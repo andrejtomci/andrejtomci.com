@@ -38,7 +38,7 @@ const years = [...new Set(cves.map((c) => c.date.slice(0, 4)))].sort().reverse()
           <div class="v-what">
             <h3><a href={c.advisory} data-hl>{c.title}</a></h3>
             <p class="v-sub">
-              {id ? <span class="mono" data-hl>{id}</span> : <span>No CVE, credited in the fix</span>}
+              {id ? <span class="mono" data-hl>{id}</span> : <span>No CVE assigned</span>}
               {c.language && <span data-hl>{c.language}</span>}
               {writeup && <a href={writeup}>Writeup</a>}
               {c.poc && <a href={c.poc}>PoC</a>}

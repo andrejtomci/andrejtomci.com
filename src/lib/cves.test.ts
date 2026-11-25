@@ -1,6 +1,6 @@
 import { test, expect } from 'vitest';
 import {
-  severityFromCvss, searchText, compareNew, filterAndSort, paginate, pageWindow, VULN_ID, NO_ID, publicId, vulnCountLabel,
+  severityFromCvss, searchText, compareNew, filterAndSort, paginate, pageWindow, VULN_ID, NO_ID, publicId,
   type CveRecord, type CveQuery,
 } from './cves';
 
@@ -9,14 +9,6 @@ test('VULN_ID accepts CVE and GHSA ids only', () => {
   expect(['CVE-2026-123', 'GHSA-w996-f2wq', 'GHSA-W996-F2WQ-X9C6', 'GHSA-aaaa-bbbb-1111', 'cve-2026-9795'].some((id) => VULN_ID.test(id))).toBe(false);
 });
 
-test('vulnCountLabel counts GHSA ids separately', () => {
-  expect(vulnCountLabel(['CVE-2026-1'])).toBe('1 CVE');
-  expect(vulnCountLabel(['CVE-2026-1', 'CVE-2026-2'])).toBe('2 CVEs');
-  expect(vulnCountLabel(['CVE-2026-1', 'CVE-2026-2', 'GHSA-w996-f2wq-x9c6'])).toBe('2 CVEs and 1 GitHub advisory');
-  expect(vulnCountLabel(['CVE-2026-1', 'GHSA-w996-f2wq-x9c6', 'GHSA-xxxx-yyyy-zzzz'])).toBe('1 CVE and 2 GitHub advisories');
-  expect(vulnCountLabel(['CVE-2026-1', 'none-1'])).toBe('1 CVE and 1 credited fix');
-  expect(vulnCountLabel(['CVE-2026-1', 'GHSA-w996-f2wq-x9c6', 'none-1', 'none-2'])).toBe('1 CVE, 1 GitHub advisory and 2 credited fixes');
-});
 
 test('publicId hides internal ids of entries without a CVE or advisory', () => {
   expect([publicId('CVE-2026-9795'), publicId('GHSA-w996-f2wq-x9c6'), publicId('none-4')])
