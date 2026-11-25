@@ -9,10 +9,11 @@ pitch: >-
   cases beyond the hype: the things that are truly useful, for security and
   everyday life alike.
 vulns_intro: >-
-  Andrej built his own AI bug-hunting harness and runs it against open-source
-  software, from identity and DevOps platforms to editors and medical imaging.
-  The findings below were reported to the maintainers through coordinated
-  disclosure. His OWASP talk covers how the harness is built and run.
+  A self-built AI bug-hunting harness does much of the searching, run against
+  open-source software from identity and DevOps platforms to editors and
+  medical imaging. Every finding is reported to the maintainers through
+  coordinated disclosure; the OWASP talk below covers how the harness is built
+  and run.
 linkedin: https://www.linkedin.com/in/andrejtomci/
 links:
   - { label: GitHub, handle: andrejtomci, url: https://github.com/andrejtomci }
