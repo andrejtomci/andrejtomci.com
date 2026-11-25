@@ -6,7 +6,7 @@ import Intro from '../components/Intro.astro';
 import Section from '../components/Section.astro';
 import CveList from '../components/CveList.astro';
 import { compareNew } from '../lib/cves';
-import { byDateDesc, workTitle, hostLabel, readingMinutes, writeupLinks, monthLabel, cveSummary } from '../lib/sections';
+import { byDateDesc, workTitle, hostLabel, readingMinutes, writeupLinks, monthLabel, cveSummary, newTab } from '../lib/sections';
 
 const entry = await getEntry('site', 'site');
 if (!entry) throw new Error('Missing site entry');
@@ -81,9 +81,9 @@ const summary = [
                 <p>{t.kind} at {t.event}{t.city ? `, ${t.city}` : ''}</p>
                 {(t.event_url || t.slides || t.video) && (
                   <div class="ext">
-                    {t.event_url && <a href={t.event_url}>Event</a>}
-                    {t.slides && <a href={t.slides}>Slides</a>}
-                    {t.video && <a href={t.video}>Video</a>}
+                    {t.event_url && <a href={t.event_url} {...newTab(t.event_url)}>Event</a>}
+                    {t.slides && <a href={t.slides} {...newTab(t.slides)}>Slides</a>}
+                    {t.video && <a href={t.video} {...newTab(t.video)}>Video</a>}
                   </div>
                 )}
               </div>
@@ -97,7 +97,7 @@ const summary = [
             <div class="row">
               <span class="when"><span class="kind">{w.kind}</span>{monthLabel(w.date)}</span>
               <div>
-                <h3>{w.href ? <a href={w.href}>{w.title}</a> : w.title}</h3>
+                <h3>{w.href ? <a href={w.href} {...newTab(w.href)}>{w.title}</a> : w.title}</h3>
                 <p>{w.text}</p>
                 <p class="dim">{w.meta}</p>
               </div>
@@ -111,7 +111,7 @@ const summary = [
             <div class="row">
               <span class="when">{monthLabel(r.date)}</span>
               <div>
-                <h3>{r.url ? <a href={r.url}>{r.title}</a> : r.title}</h3>
+                <h3>{r.url ? <a href={r.url} {...newTab(r.url)}>{r.title}</a> : r.title}</h3>
                 <p class="dim">{r.kind}, {r.org}</p>
               </div>
             </div>

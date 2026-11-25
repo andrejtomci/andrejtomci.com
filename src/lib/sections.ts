@@ -86,3 +86,8 @@ export function cveSummary(cves: { id: string; date: string; product: string }[]
   const products = more ? `${shown.join(', ')} and others` : listJoin(shown);
   return `${plural(real.length, 'CVE')} since ${monthLabel(earliest, true)}, in ${products}.`;
 }
+
+// Attributes that open external (http/https) links in a new tab; site links stay in the same tab.
+export function newTab(href: string): { target?: '_blank'; rel?: 'noopener' } {
+  return /^https?:\/\//.test(href) ? { target: '_blank', rel: 'noopener' } : {};
+}

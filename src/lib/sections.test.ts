@@ -1,6 +1,6 @@
 import { test, expect } from 'vitest';
 import {
-  byDateDesc, workTitle, plural, hostLabel, readingMinutes, splitHeadline, writeupLinks, yearSpan, monthLabel, listJoin, cveSummary,
+  byDateDesc, workTitle, plural, hostLabel, readingMinutes, splitHeadline, writeupLinks, yearSpan, monthLabel, listJoin, cveSummary, newTab,
 } from './sections';
 
 test('byDateDesc mixes month and day dates and is stable', () => {
@@ -51,4 +51,8 @@ test('cveSummary counts only CVEs and lists featured or most frequent products',
   expect(cveSummary(list, ['Vim'])).toBe('3 CVEs since March 2026, in Vim and others.');
   expect(cveSummary(list, [], 1)).toBe('3 CVEs since March 2026, in Gitea and others.');
   expect(cveSummary([{ id: 'none-1', date: '2026-01', product: 'X' }])).toBe('');
+});
+test('newTab opens only external links in a new tab', () => {
+  expect(newTab('https://github.com/a')).toEqual({ target: '_blank', rel: 'noopener' });
+  expect([newTab('/writeups/a/'), newTab('#talks'), newTab('mailto:a@b.c')]).toEqual([{}, {}, {}]);
 });

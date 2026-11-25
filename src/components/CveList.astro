@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { publicId, searchText } from '../lib/cves';
-import { monthLabel } from '../lib/sections';
+import { monthLabel, newTab } from '../lib/sections';
 
 interface Props {
   cves: CollectionEntry<'cves'>['data'][];
@@ -36,12 +36,12 @@ const years = [...new Set(cves.map((c) => c.date.slice(0, 4)))].sort().reverse()
             <span class="v-date">{monthLabel(c.date)}</span>
           </div>
           <div class="v-what">
-            <h3><a href={c.advisory} data-hl>{c.title}</a></h3>
+            <h3><a href={c.advisory} {...newTab(c.advisory)} data-hl>{c.title}</a></h3>
             <p class="v-sub">
               {id ? <span class="mono" data-hl>{id}</span> : <span>No CVE assigned</span>}
               {c.language && <span data-hl>{c.language}</span>}
-              {writeup && <a href={writeup}>Writeup</a>}
-              {c.poc && <a href={c.poc}>PoC</a>}
+              {writeup && <a href={writeup} {...newTab(writeup)}>Writeup</a>}
+              {c.poc && <a href={c.poc} {...newTab(c.poc)}>PoC</a>}
             </p>
           </div>
           <div class="v-score" data-sev={c.severity.toLowerCase()}>
