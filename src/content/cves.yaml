@@ -67,7 +67,7 @@
   advisory: https://access.redhat.com/security/cve/CVE-2026-10805
 
 - id: CVE-2026-9797
-  date: 2026-11
+  date: 2026-05   # Red Hat made it public on 2026-05-28; the CVE record only reached CVE.org on 2026-11-06
   product: Keycloak
   language: Java
   title: Privilege escalation to realm-admin via client authentication manipulation
