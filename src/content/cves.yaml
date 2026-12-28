@@ -1,6 +1,7 @@
-# DRAFT (2026-10-22): found by searching CVE records and advisories for
-# "Andrej Tomci", "Andrej Tomči" and the GitHub handle "andrejtomci".
-# Dates are the CVE publication month. Review titles before publishing.
+# Found by searching CVE records and advisories for "Andrej Tomci",
+# "Andrej Tomči" and the GitHub handle "andrejtomci" (last scan 2026-12-28).
+# Dates are the month the issue first became public (advisory or vendor
+# disclosure), which can be earlier than the CVE record's publication.
 
 - id: CVE-2026-87020
   date: 2026-09
@@ -11,7 +12,7 @@
   advisory: https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-253-02
 
 - id: CVE-2026-71403
-  date: 2026-09
+  date: 2026-08
   product: Rancher
   language: Go
   title: Account takeover via principal rebind in user updates
@@ -19,7 +20,7 @@
   advisory: https://github.com/rancher/rancher/security/advisories/GHSA-wfvm-w99r-cjgc
 
 - id: CVE-2026-22555
-  date: 2026-07
+  date: 2026-06
   product: Gitea
   language: Go
   title: API fork skips org permission check, exposing organization secrets
@@ -27,7 +28,7 @@
   advisory: https://github.com/go-gitea/gitea/security/advisories/GHSA-fhx7-m96w-mv29
 
 - id: CVE-2026-44224   # credited in the v2.5.313 release notes; the advisory itself lists no credits for you
-  date: 2026-05
+  date: 2026-04
   product: Wiki.js
   language: Node.js
   title: Privilege escalation via missing group validation in users.update
@@ -51,7 +52,7 @@
   advisory: https://lists.apache.org/thread/nxso951fnvf72qf9m475mpz4yf931xk0
 
 - id: CVE-2026-52859
-  date: 2026-06
+  date: 2026-05
   product: Vim
   language: C
   title: Out-of-bounds read in terminal screen snapshot
@@ -75,7 +76,7 @@
   advisory: https://access.redhat.com/security/cve/CVE-2026-9797
 
 - id: CVE-2026-124475   # previously GHSA-jvhx-fg6j-8c9x
-  date: 2026-11
+  date: 2026-08
   product: OpenEMR
   language: PHP
   title: Patient portal IDOR allows tampering with other patients' settings
@@ -83,7 +84,7 @@
   advisory: https://github.com/openemr/openemr/security/advisories/GHSA-jvhx-fg6j-8c9x
 
 - id: CVE-2026-124476   # previously GHSA-c9wg-vrr9-65wj
-  date: 2026-11
+  date: 2026-08
   product: OpenEMR
   language: PHP
   title: Patient portal IDOR allows writing payment records for other patients
@@ -136,7 +137,7 @@
 
 # FUXA: credited as "Analyst" (duplicate reports). Scores are CVSS v4.0, the only ones given.
 - id: CVE-2026-65984
-  date: 2026-08
+  date: 2026-07
   product: FUXA
   language: Node.js
   title: Deleted or demoted users keep privileged sessions via JWT refresh
@@ -144,7 +145,7 @@
   advisory: https://github.com/frangoteam/FUXA/security/advisories/GHSA-rg7m-xwqc-mjw6
 
 - id: CVE-2026-67440
-  date: 2026-08
+  date: 2026-07
   product: FUXA
   language: Node.js
   title: Unauthenticated Socket.IO read events expose network and device metadata
@@ -152,12 +153,28 @@
   advisory: https://github.com/frangoteam/FUXA/security/advisories/GHSA-rh5p-m38p-2w75
 
 - id: CVE-2026-65985
-  date: 2026-08
+  date: 2026-07
   product: FUXA
   language: Node.js
   title: SSRF through the device-webapi-request event
   cvss: 6.0
   advisory: https://github.com/frangoteam/FUXA/security/advisories/GHSA-wrg6-49wh-46pw
+
+- id: CVE-2026-151442
+  date: 2026-12
+  product: Keycloak
+  language: Java
+  title: Approving or denying a device code leaves its action token cached forever, exhausting memory
+  cvss: 4.3
+  advisory: https://access.redhat.com/security/cve/CVE-2026-151442
+
+- id: CVE-2026-159569   # previously GHSA-w996-f2wq-x9c6; public in Oct 2026, CVE record published 2026-12-24
+  date: 2026-10
+  product: Argo CD
+  language: Go
+  title: Oversized OCI manifest exhausts repo-server memory
+  cvss: 6.5
+  advisory: https://github.com/argoproj/argo-cd/security/advisories/GHSA-w996-f2wq-x9c6
 
 # Credited fixes without a CVE or advisory (id: none).
 
@@ -188,10 +205,10 @@
 # GitHub advisories without a CVE (public, credited to andrejtomci).
 # Switch the id to the CVE if one is assigned later.
 
-- id: GHSA-w996-f2wq-x9c6
-  date: 2026-10
-  product: Argo CD
+- id: GHSA-6pgr-frw3-h28m
+  date: 2026-12
+  product: Gitea
   language: Go
-  title: Oversized OCI manifest exhausts repo-server memory
-  cvss: 6.5
-  advisory: https://github.com/argoproj/argo-cd/security/advisories/GHSA-w996-f2wq-x9c6
+  title: Merge queue race lets a writer land unreviewed code on a protected branch
+  cvss: 4.8
+  advisory: https://github.com/go-gitea/gitea/security/advisories/GHSA-6pgr-frw3-h28m
